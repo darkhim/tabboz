@@ -2,7 +2,7 @@
  * Tabboz Simulator
  * (C) Copyright 1997-2000 by Andrea Bonomi, Emanuele Caccialanza, Daniele Gazzarri
  * Porting TypeScript di zarrosim.c (About, Logo, Spegnimi, Configuration,
- * Porting TypeScript (C) 2026 darkhim — https://github.com/darkhim/tabboz
+ * Porting TypeScript (C) 2026 Andrea Guglielmo — https://github.com/darkhim/tabboz
  * PersonalInfo, FormatTabboz). Licenza GNU GPL v3 o successiva.
  */
 import { VERSION } from '../core/costanti';
@@ -100,7 +100,7 @@ export async function About(): Promise<void> {
           h('div', null, 'Beta testers:'),
           h('div', { class: 'col' }, h('div', null, LoadString(13)), h('div', null, LoadString(14))),
           h('div', null, 'Porting 2026:'),
-          h('div', null, 'darkhim'),
+          h('div', null, 'Andrea Guglielmo'),
         ),
         h(
           'div',

@@ -2,7 +2,7 @@
  * Tabboz Simulator
  * (C) Copyright 1997-2000 by Andrea Bonomi, Emanuele Caccialanza, Daniele Gazzarri
  * Porting TypeScript di zarrosim.c (finestra principale, Famiglia, Compagnia,
- * Porting TypeScript (C) 2026 darkhim — https://github.com/darkhim/tabboz
+ * Porting TypeScript (C) 2026 Andrea Guglielmo — https://github.com/darkhim/tabboz
  * nomoney, avvio e reset). Licenza GNU GPL v3 o successiva.
  */
 import { CELLULRABBONAM, DISCO, PALESTRA, SCOOTER, TABACCAIO, VESTITI } from '../core/costanti';
