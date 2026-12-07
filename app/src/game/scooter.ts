@@ -468,7 +468,10 @@ async function AcquistaScooter(risorsa: number): Promise<void> {
         flags.showscooter = 0;
 
         AggiornaScooter(c);
-        G.ScooterData = { ...ScooterMem[0] };
+        // Il C lasciava qui ScooterMem[0] fino alla chiusura del dialogo. Su mobile
+        // l'app puo' essere salvata e chiusa in qualsiasi momento: si rimette subito
+        // lo scooter posseduto, cosi' l'anteprima non finisce mai nel salvataggio.
+        G.ScooterData = ScooterTemp;
       };
 
       const annulla = (): void => {

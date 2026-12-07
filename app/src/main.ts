@@ -45,6 +45,14 @@ document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'hidden') SalvaTutto();
 });
 if ('serviceWorker' in navigator && import.meta.env.PROD) {
-  void navigator.serviceWorker.register('./sw.js').catch(() => undefined);
+  void navigator.serviceWorker
+    .register('./sw.js')
+    .then(() => navigator.serviceWorker.ready)
+    .then((reg) => {
+      // File gia' caricati prima che il worker fosse attivo (bundle, CSS, font, immagini).
+      const url = performance.getEntriesByType('resource').map((r) => r.name);
+      reg.active?.postMessage({ tipo: 'precache', url });
+    })
+    .catch(() => undefined);
 }
 void avvia();
