@@ -5,7 +5,7 @@ Caccialanza, Daniele Gazzarri). La logica di gioco è portata funzione per funzi
 sorgente C nella radice del repository; l'interfaccia è in stile Windows 98 ma
 ridisegnata per schermi piccoli e touch.
 
-![Finestra principale su iPhone](screenshot.png)
+![Finestra principale su iPhone](../docs/screenshots/principale.png)
 
 Un solo codice sorgente produce:
 
