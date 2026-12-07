@@ -1,0 +1,43 @@
+import { describe, expect, it } from 'vitest';
+import { G, applicaSalvataggio, statoIniziale, vvc } from '../src/core/state';
+import { LoadString, MostraSoldi, random } from '../src/core/util';
+
+describe('core', () => {
+  it('MostraSoldi mostra lire in migliaia oppure euro', () => {
+    applicaSalvataggio(statoIniziale());
+    expect(MostraSoldi(0)).toBe('0 L.');
+    expect(MostraSoldi(100)).toBe('100000 L.');
+    G.euro = 1;
+    expect(MostraSoldi(101)).toBe('50€');
+  });
+
+  it('vvc limita i valori chiave a 0-100', () => {
+    expect(vvc(-5)).toBe(0);
+    expect(vvc(250)).toBe(100);
+    expect(vvc(42)).toBe(42);
+    expect(vvc(Number.NaN)).toBe(0);
+  });
+
+  it('random(n) resta in [0, n-1] e vale 0 per n <= 0', () => {
+    for (let i = 0; i < 500; i++) {
+      const r = random(6);
+      expect(r).toBeGreaterThanOrEqual(0);
+      expect(r).toBeLessThan(6);
+    }
+    expect(random(0)).toBe(0);
+    expect(random(-3)).toBe(0);
+  });
+
+  it('un salvataggio parziale o manomesso viene normalizzato', () => {
+    applicaSalvataggio({ Fama: 999, sesso: 'X' as 'M', voti: [0, 11, 7] });
+    expect(G.Fama).toBe(100);
+    expect(G.sesso).toBe('M');
+    expect(G.voti).toEqual([0, 0, 7, 0, 0, 0, 0, 0, 0, 0]);
+    expect(G.ScooterData.stato).toBe(-1);
+  });
+
+  it('la tabella stringhe originale e\' disponibile', () => {
+    expect(LoadString(10)).toBe('Andrea Bonomi');
+    expect(LoadString(999999)).toBe('');
+  });
+});
