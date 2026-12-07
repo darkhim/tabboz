@@ -2,6 +2,7 @@
  * Tabboz Simulator
  * (C) Copyright 1997-2000 by Andrea Bonomi, Emanuele Caccialanza, Daniele Gazzarri
  * Porting TypeScript di zarrosim.c (About, Logo, Spegnimi, Configuration,
+ * Porting TypeScript (C) 2026 darkhim — https://github.com/darkhim/tabboz
  * PersonalInfo, FormatTabboz). Licenza GNU GPL v3 o successiva.
  */
 import { VERSION } from '../core/costanti';
@@ -98,6 +99,8 @@ export async function About(): Promise<void> {
           h('div', { class: 'col' }, h('div', null, Andrea()), h('div', null, Caccia()), h('div', null, Daniele())),
           h('div', null, 'Beta testers:'),
           h('div', { class: 'col' }, h('div', null, LoadString(13)), h('div', null, LoadString(14))),
+          h('div', null, 'Porting 2026:'),
+          h('div', null, 'darkhim'),
         ),
         h(
           'div',
@@ -109,7 +112,7 @@ export async function About(): Promise<void> {
             "Questo programma contiene un linguaggio talvolta offensivo; ogni riferimento a persone e cose e' puramente casuale.",
           ),
         ),
-        h('p', { class: 'testo' }, 'http://github.com/andreax79/tabboz\nSoftware libero, licenza GNU GPL v3.'),
+        h('p', { class: 'testo' }, 'http://github.com/andreax79/tabboz\nhttp://github.com/darkhim/tabboz\nSoftware libero, licenza GNU GPL v3.'),
         h('div', { class: 'griglia2' }, pulsante('Norme di utilizzo', Atinom), pulsanteOk(win)),
       );
     },

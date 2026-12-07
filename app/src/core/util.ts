@@ -1,5 +1,6 @@
 /*
  * Tabboz Simulator - porting TypeScript. Licenza GNU GPL v3 o successiva.
+ * Porting TypeScript (C) 2026 darkhim — https://github.com/darkhim/tabboz
  * Funzioni di supporto equivalenti a quelle usate dal sorgente C.
  */
 import strings from '../generated/strings.json';
