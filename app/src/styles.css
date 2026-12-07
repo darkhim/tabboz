@@ -1,0 +1,466 @@
+/* Tabboz Simulator - stile "retro' adattato": Windows 98 ridisegnato per il touch. */
+@import '98.css';
+
+:root {
+  --zoom: 1;
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  background: #008080;
+  overscroll-behavior: none;
+  -webkit-text-size-adjust: 100%;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+
+/* Tutta l'interfaccia e' disegnata per una larghezza logica di 320px e poi
+   ingrandita con zoom: i pixel restano "grossi" come su un monitor del 1998. */
+#desktop {
+  zoom: var(--zoom);
+  position: fixed;
+  inset: 0;
+  width: calc(100vw / var(--zoom));
+  height: calc(100vh / var(--zoom));
+  height: calc(100dvh / var(--zoom));
+}
+
+.strato {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: calc(env(safe-area-inset-top) / var(--zoom) + 4px) 4px
+    calc(env(safe-area-inset-bottom) / var(--zoom) + 4px);
+}
+
+.strato + .strato {
+  background: rgba(0, 0, 0, 0.25);
+}
+
+.window {
+  width: 100%;
+  max-width: 312px;
+  max-height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.window.larga {
+  max-width: 340px;
+}
+
+.title-bar {
+  flex: none;
+  min-height: 22px;
+}
+
+.title-bar-text {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  flex: 1;
+}
+
+.title-icon {
+  width: 16px;
+  height: 16px;
+  margin-right: 3px;
+}
+
+.title-bar-controls button {
+  min-width: 20px;
+  min-height: 18px;
+}
+
+.window-body {
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 6px;
+}
+
+img.px {
+  image-rendering: pixelated;
+  max-width: 100%;
+  height: auto;
+}
+
+/* Pulsanti a misura di dito */
+button {
+  min-height: 28px;
+  color: #000;
+}
+
+.col {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.row {
+  display: flex;
+  flex-direction: row;
+  gap: 4px;
+  align-items: center;
+}
+
+.row > .grow,
+.col > .grow {
+  flex: 1;
+  min-width: 0;
+}
+
+.wrap {
+  flex-wrap: wrap;
+}
+
+.centro {
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.griglia2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+}
+
+.griglia3 {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 4px;
+}
+
+/* Elenco verticale di azioni (i pulsanti "bs_lefttext" dell'originale) */
+.azioni {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.azioni > button {
+  text-align: left;
+  padding-left: 10px;
+}
+
+/* Riquadro incassato */
+.incasso {
+  box-shadow:
+    inset -1px -1px #fff,
+    inset 1px 1px grey,
+    inset -2px -2px #dfdfdf,
+    inset 2px 2px #0a0a0a;
+  padding: 5px 6px;
+  background: silver;
+}
+
+.incasso.bianco {
+  background: #fff;
+}
+
+.campo {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 20px;
+}
+
+.campo-etichetta {
+  flex: 1;
+}
+
+.campo-valore {
+  box-shadow:
+    inset -1px -1px #fff,
+    inset 1px 1px grey;
+  padding: 2px 6px;
+  min-width: 72px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.testo {
+  margin: 0;
+  line-height: 1.35;
+  white-space: pre-line;
+}
+
+.grassetto {
+  font-weight: bold;
+}
+
+/* MessageBox */
+.window.messagebox {
+  max-width: 280px;
+}
+
+.mb-corpo {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 6px 4px;
+}
+
+.mb-testo {
+  margin: 0;
+  line-height: 1.35;
+  white-space: pre-line;
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.mb-icona {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font:
+    bold 22px/1 'Times New Roman',
+    serif;
+  color: #fff;
+  border: 1px solid #000;
+  box-shadow: 1px 1px 0 grey;
+}
+
+.mb-stop {
+  background: #d00;
+  font-family: Arial, sans-serif;
+  font-size: 18px;
+}
+
+.mb-domanda {
+  background: #fff;
+  color: #00c;
+}
+
+.mb-info {
+  background: #fff;
+  color: #00c;
+  font-style: italic;
+}
+
+.mb-pulsanti {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.mb-pulsanti button {
+  min-width: 76px;
+}
+
+input[type='text'] {
+  min-height: 24px;
+  width: 100%;
+  user-select: text;
+  -webkit-user-select: text;
+  font-size: 11px;
+}
+
+/* 98.css usa etichette piccole per radio/checkbox: piu' spazio per il dito */
+.field-row {
+  min-height: 22px;
+}
+
+/* ---------------- Finestra principale ---------------- */
+.window.principale {
+  max-width: 320px;
+}
+
+.barra-menu {
+  display: flex;
+  flex: none;
+  padding: 1px 2px;
+  position: relative;
+}
+
+.menu-titolo {
+  position: relative;
+}
+
+.menu-titolo.a-destra {
+  margin-left: auto;
+}
+
+.menu-titolo > span {
+  display: block;
+  padding: 5px 7px;
+}
+
+.menu-titolo.aperto > span {
+  background: navy;
+  color: #fff;
+}
+
+.menu-tendina {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 10;
+  margin: 0;
+  padding: 2px;
+  list-style: none;
+  background: silver;
+  min-width: 150px;
+  box-shadow:
+    inset -1px -1px #0a0a0a,
+    inset 1px 1px #dfdfdf,
+    inset -2px -2px grey,
+    inset 2px 2px #fff;
+}
+
+.menu-titolo.a-destra .menu-tendina {
+  left: auto;
+  right: 0;
+}
+
+.menu-titolo.aperto .menu-tendina {
+  display: block;
+}
+
+.menu-tendina li {
+  padding: 7px 14px;
+  white-space: nowrap;
+}
+
+.menu-tendina li:active:not(.disabilitata):not(.separatore),
+.menu-tendina li:hover:not(.disabilitata):not(.separatore) {
+  background: navy;
+  color: #fff;
+}
+
+.menu-tendina li.disabilitata {
+  color: grey;
+  text-shadow: 1px 1px #fff;
+}
+
+.menu-tendina li.separatore {
+  padding: 0;
+  margin: 3px 1px;
+  border-top: 1px solid grey;
+  border-bottom: 1px solid #fff;
+}
+
+.griglia4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+}
+
+.griglia4 > button,
+.dati button {
+  min-width: 0;
+  padding: 0 4px;
+}
+
+.corpo-principale {
+  align-items: stretch;
+}
+
+.figura {
+  flex: none;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dati {
+  justify-content: space-between;
+}
+
+.dati .campo-valore {
+  min-width: 56px;
+  min-height: 17px;
+}
+
+.dati > .campo-valore {
+  text-align: center;
+}
+
+/* Pagella */
+table.pagella {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+table.pagella td {
+  padding: 2px 4px;
+}
+
+table.pagella td.voto {
+  text-align: right;
+  font-weight: bold;
+}
+
+/* Logo iniziale */
+.window.logo {
+  max-width: 320px;
+}
+
+.window.logo .title-bar {
+  display: none;
+}
+
+.window.logo .window-body {
+  margin: 2px;
+}
+
+/* Carta d'identita' (Personal Information) */
+table.carta {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+table.carta td {
+  padding: 2px 3px;
+}
+
+table.carta td:first-child {
+  white-space: nowrap;
+  width: 1%;
+}
+
+/* Schermata di uscita */
+.spento {
+  position: absolute;
+  inset: 0;
+  background: #000;
+  color: #f80;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  text-align: center;
+  font:
+    bold 14px 'Pixelated MS Sans Serif',
+    Arial,
+    sans-serif;
+  padding: 16px;
+}
+
+.spento small {
+  color: #888;
+  font-weight: normal;
+  font-size: 11px;
+}
