@@ -1,0 +1,24 @@
+// Copia le risorse originali (../resources) in public/assets e le stringhe in src/generated.
+import { cpSync, mkdirSync, readdirSync, rmSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const here = dirname(fileURLToPath(import.meta.url));
+const src = join(here, '..', '..', 'resources');
+const dst = join(here, '..', 'public', 'assets');
+
+rmSync(dst, { recursive: true, force: true });
+for (const [dir, ext] of [['bitmaps', '.png'], ['icons', '.gif'], ['wavs', '.wav']]) {
+  mkdirSync(join(dst, dir), { recursive: true });
+  for (const f of readdirSync(join(src, dir))) {
+    if (f.endsWith(ext)) cpSync(join(src, dir, f), join(dst, dir, f));
+  }
+}
+cpSync(join(src, 'icons', 'ZARROSIM.ico'), join(dst, 'favicon.ico'));
+
+// Stringhe -> modulo JSON importabile
+const gen = join(here, '..', 'src', 'generated');
+mkdirSync(gen, { recursive: true });
+cpSync(join(src, 'strings', 'strings.json'), join(gen, 'strings.json'));
+
+console.log('assets sincronizzati');
