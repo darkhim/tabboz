@@ -1,51 +1,124 @@
 <div align="center">
-  <a href="https://andreax79.github.io/tabboz/" target="_blank"><img alt="Tabboz Simulator" src="https://github.com/andreax79/tabboz/assets/1288154/64269165-8958-4f3a-945a-82c3ffffd4de"/></a>
+
+<img src="resources/icons/ZARROSIM.gif" width="96" alt="Tabboz Simulator" />
+
+# Tabboz Simulator
+
+**Il simulatore di tabbozzo del 1997, riscritto per il browser e per il telefono.**
+
+Scooter truccati, paghetta, due di picche, metallari e professori da corrompere:<br/>
+tutto come allora, ma in tasca.
+
+[![Deploy web](https://github.com/darkhim/tabboz/actions/workflows/deploy.yml/badge.svg)](https://github.com/darkhim/tabboz/actions/workflows/deploy.yml)
+[![Native apps](https://github.com/darkhim/tabboz/actions/workflows/native.yml/badge.svg)](https://github.com/darkhim/tabboz/actions/workflows/native.yml)
+[![License: GPL v3](https://img.shields.io/badge/license-GPLv3-blue.svg)](LICENSE)
+![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6)
+![Platforms](https://img.shields.io/badge/web%20·%20iOS%20·%20iPadOS%20·%20Android-008080)
+
+### [▶ Gioca subito nel browser](https://darkhim.github.io/tabboz/)
+
 </div>
-<br/>
 
-Simply tap the icon to launch the Tabboz Simulator directly in your browser.
+<p align="center">
+  <img src="docs/screenshots/principale.png" width="195" alt="Finestra principale" />
+  <img src="docs/screenshots/scooter.png" width="195" alt="Scooter" />
+  <img src="docs/screenshots/scuola.png" width="195" alt="Scuola" />
+  <img src="docs/screenshots/tabacchi.png" width="195" alt="Bar Tabacchi" />
+</p>
 
-## 🖥️ Web development
+## Cos'è
 
-<div align="center">
-  <a href="https://andreax79.github.io/tabboz/" target="_blank"><img alt="Tabboz Simulator Screenshot" src="https://github.com/andreax79/tabboz/assets/1288154/0999ef77-3e7a-45a0-9a0b-1206a6f5bddd"/></a>
-</div>
-<br/>
+Il **Tabboz Simulator** è un gioco italiano per Windows 3.1 scritto tra il 1997 e il 2000
+da Andrea Bonomi, Emanuele Caccialanza e Daniele Gazzarri. Sei un tabbozzo (o una
+tabbozza) di periferia e devi cavartela tra scuola, lavoro, compagnia, tipa e scooter.
 
-### 📖 Prerequisites
+Questo fork lo riscrive da zero in **TypeScript**, partendo dal sorgente C originale:
 
-In order to compile the project we need the following software installed on our development machine:
-- Python >= 3.8
-- [Emscripten](https://emscripten.org/)
+- 🎮 **Stesso gioco** — formule, eventi casuali, testi, grafica e suoni sono quelli
+  originali, bug storici compresi
+- 📱 **Fatto per il touch** — lo stile è Windows 98, ma finestre e pulsanti sono
+  ridisegnati per stare su uno schermo da telefono
+- 🌐 **Un solo codice** — sito web, PWA installabile, app iOS/iPadOS e app Android
+- 💾 **Salvataggio automatico** sul dispositivo, funziona anche offline
+- 🧩 **Niente framework** — TypeScript e DOM, 37 kB compressi di JavaScript
 
-### 📦 Builds
+## Giocare
 
-Build the project.
+| Dove | Come |
+| --- | --- |
+| **Browser** | Apri <https://darkhim.github.io/tabboz/> |
+| **iPhone / iPad** | Apri il link in Safari → Condividi → *Aggiungi a Home* |
+| **Android** | Apri il link in Chrome → menu → *Installa app*, oppure scarica l'APK di debug dagli [artifact della build](https://github.com/darkhim/tabboz/actions/workflows/native.yml) |
+
+## Cosa c'è dentro
+
+| | |
+| --- | --- |
+| 🛵 **Scooter** | concessionario, officina, truccaggio di marmitta, carburatore, cilindrata e filtro, gare con la compagnia |
+| 🏫 **Scuola** | nove materie da studiare, professori da minacciare, sedurre o corrompere, pagella a giugno |
+| 🏭 **Lavoro** | annunci, quiz attitudinali, otto ditte, stipendio, scioperi e licenziamenti |
+| 💘 **Tipa / Tipo** | cercala, telefonale, esci, e incassa i due di picche |
+| 🪩 **Disco** | otto locali, con giorni di chiusura e selezione all'ingresso |
+| 🛍️ **Negozi** | giubbotti, pantaloni e scarpe che cambiano l'aspetto del tabbozzo, tabaccaio, palestra, telefonino |
+| 🎲 **Eventi** | metallari, camionisti, muri, piccioni, paghetta del sabato, feste e vacanze |
+
+## Sviluppo
+
+Serve Node.js 22 o successivo (24 per i comandi Capacitor).
 
 ```shell
-make build
+cd app
+npm install
+npm run dev      # server di sviluppo
+npm test         # test unitari
+npm run build    # typecheck + build di produzione in app/dist
 ```
 
-We also have a script for updating dialogs used in the project, you only need to run this if you modify the `.rc` files:
+### App native
 
 ```shell
-make rc
+cd app
+npm run cap:sync       # build web + copia nei progetti nativi
+npm run cap:android    # apre Android Studio
+npm run cap:ios        # apre Xcode (serve un Mac)
 ```
 
-### 🎨 Code linting
+I progetti nativi sono in `app/android` e `app/ios`. Prima di pubblicare sugli store
+cambia l'`appId` in `app/capacitor.config.ts`.
 
-To fix the linting errors, use the following command:
+### Com'è organizzato
 
-```shell
-make format
+```
+app/                  la riscrittura TypeScript
+  src/core/           stato del gioco, salvataggio, finestre e MessageBox
+  src/game/           un modulo per ogni file C originale
+  android/  ios/      progetti Capacitor
+resources/            grafica, suoni, stringhe e dialoghi originali
+*.c  *.h              sorgente C originale (riferimento per il porting)
 ```
 
-### 🚀 Links
+Ogni funzione del C ha la sua corrispondente in TypeScript con lo stesso nome: dove
+l'originale si fermava su `DialogBox()` o `MessageBox()`, qui c'è un `await`. I dettagli
+sono in [`app/README.md`](app/README.md).
 
-- [Novantotto, A tool for porting Windows programs to WebAssembly](https://github.com/andreax79/novantotto)
-- [Emscripten, A complete compiler toolchain to WebAssembly](https://emscripten.org/)
-- [98.css, A design system for building faithful recreations of old UIs](https://github.com/jdan/98.css)
+## Automazioni
 
-## ⚖️ LICENSE
+- **Deploy web** — a ogni push compila `app/` e pubblica il sito su GitHub Pages
+- **Native apps** — compila l'APK Android di debug e verifica la build iOS
 
-[![GPL 3](https://www.gnu.org/graphics/gplv3-or-later.png)](https://www.gnu.org/licenses/gpl-3.0.en.html)
+## Crediti
+
+- **Andrea Bonomi, Emanuele Caccialanza, Daniele Gazzarri** — autori del Tabboz
+  Simulator originale (1997-2000)
+- **[andreax79/tabboz](https://github.com/andreax79/tabboz)** — sorgente originale e
+  versione WebAssembly realizzata con [Novantotto](https://github.com/andreax79/novantotto),
+  da cui questo repository è un fork
+- **[98.css](https://github.com/jdan/98.css)** — lo stile Windows 98
+- **[Capacitor](https://capacitorjs.com)** — il guscio per iOS e Android
+
+> Il gioco contiene un linguaggio talvolta offensivo; ogni riferimento a persone e
+> cose è puramente casuale. È satira degli anni '90 e va presa come tale.
+
+## Licenza
+
+[GNU GPL v3](LICENSE) o successiva, come l'originale.
