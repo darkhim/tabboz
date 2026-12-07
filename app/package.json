@@ -4,7 +4,7 @@
   "version": "1.0.0",
   "description": "Tabboz Simulator - porting TypeScript per web, iOS e Android",
   "license": "GPL-3.0-or-later",
-  "author": "darkhim (https://github.com/darkhim)",
+  "author": "Andrea Guglielmo (https://github.com/darkhim)",
   "contributors": ["Andrea Bonomi", "Emanuele Caccialanza", "Daniele Gazzarri"],
   "type": "module",
   "scripts": {

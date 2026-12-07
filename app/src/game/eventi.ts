@@ -2,7 +2,7 @@
  * Tabboz Simulator
  * (C) Copyright 1997-2000 by Andrea Bonomi, Emanuele Caccialanza, Daniele Gazzarri
  * Porting TypeScript di eventi.c. Licenza GNU GPL v3 o successiva.
- * Porting TypeScript (C) 2026 darkhim — https://github.com/darkhim/tabboz
+ * Porting TypeScript (C) 2026 Andrea Guglielmo — https://github.com/darkhim/tabboz
  */
 import { G, NESSUNO_SCOOTER, SalvaTutto, ao, flags } from '../core/state';
 import {
