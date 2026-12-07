@@ -153,8 +153,15 @@ function archivio(): Storage | null {
   }
 }
 
-export function SalvaTutto(): void {
-  archivio()?.setItem(CHIAVE, JSON.stringify(G));
+/** Salva lo stato. Ritorna false se il dispositivo rifiuta la scrittura (es. spazio esaurito). */
+export function SalvaTutto(): boolean {
+  try {
+    archivio()?.setItem(CHIAVE, JSON.stringify(G));
+    return true;
+  } catch (e) {
+    console.warn('Tabboz: salvataggio non riuscito', e);
+    return false;
+  }
 }
 
 /** Carica il salvataggio. Ritorna false se non esiste (prima esecuzione). */
