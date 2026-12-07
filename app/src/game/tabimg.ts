@@ -1,6 +1,7 @@
 /*
  * Tabboz Simulator, (C) 1997-2000 Andrea Bonomi, Emanuele Caccialanza,
  * Daniele Gazzarri — porting TypeScript, licenza GNU GPL v3 o successiva.
+ * Porting TypeScript (C) 2026 darkhim — https://github.com/darkhim/tabboz
  *
  * File C di origine: tabimg.c
  * (Iniziato il 26 Febbraio 1999 - funzioni x la visualizzazione delle immagini.

@@ -1,5 +1,6 @@
 /*
  * Tabboz Simulator - porting TypeScript. Licenza GNU GPL v3 o successiva.
+ * Porting TypeScript (C) 2026 darkhim — https://github.com/darkhim/tabboz
  *
  * Mini "window manager" in stile Windows 9x: finestre modali impilate e
  * MessageBox asincrona. Sostituisce DialogBox()/MessageBox() di Win16:
