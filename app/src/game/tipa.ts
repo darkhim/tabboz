@@ -1,7 +1,8 @@
 /*
  * Tabboz Simulator, (C) 1997-2000 Andrea Bonomi, Emanuele Caccialanza,
  * Daniele Gazzarri — porting TypeScript, licenza GNU GPL v3 o successiva.
- * Porting TypeScript (C) 2026 Andrea Guglielmo — https://github.com/darkhim/tabboz
+ * Versione 2026 (riscrittura TypeScript, interfaccia touch, web/iOS/Android, correzioni)
+ * (C) 2026 Andrea Guglielmo — https://github.com/darkhim/tabboz
  *
  * File C di origine: tipa.c
  * (31 Maggio 1999 - Conversione Tabbozzo -> Tabbozza)
