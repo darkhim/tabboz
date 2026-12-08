@@ -132,11 +132,15 @@ export async function Logo(fase_di_avvio: boolean): Promise<void> {
     build(win) {
       const timer = fase_di_avvio ? setTimeout(() => win.close(), 10000) : undefined; // 10 secondi
       const logo = img(bmp(1202));
-      logo.addEventListener('click', () => {
+      // Riga aggiunta dal porting: il bitmap originale resta intatto.
+      const crediti = h('div', { class: 'logo-porting' }, 'Porting TypeScript 2026: Andrea Guglielmo');
+      const chiudi = (): void => {
         if (timer !== undefined) clearTimeout(timer);
         win.close();
-      });
-      win.body.append(logo);
+      };
+      logo.addEventListener('click', chiudi);
+      crediti.addEventListener('click', chiudi);
+      win.body.append(logo, crediti);
     },
   });
 }

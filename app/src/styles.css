@@ -425,6 +425,14 @@ table.pagella td.voto {
   margin: 2px;
 }
 
+.logo-porting {
+  background: #fff;
+  color: #000;
+  font-size: 9px;
+  padding: 2px 8px 4px;
+  margin-top: -2px;
+}
+
 /* Carta d'identita' (Personal Information) */
 table.carta {
   width: 100%;
