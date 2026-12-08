@@ -7,7 +7,7 @@
  */
 import './styles.css';
 import { SalvaTutto } from './core/state';
-import { collegaIndietro } from './core/piattaforma';
+import { collegaIndietro, nativa } from './core/piattaforma';
 import { h, indietro } from './core/ui';
 import { InitTabboz, TabbozWndProc } from './game/principale';
 
@@ -66,4 +66,35 @@ if ('serviceWorker' in navigator && import.meta.env.PROD) {
     })
     .catch(() => undefined);
 }
+/*
+ * Avviso di aggiornamento: un'app web installata puo' restare aperta per giorni
+ * sulla versione vecchia. Si confronta la versione compilata con quella sul
+ * server; se e' cambiata compare una barra che ricarica la pagina.
+ * (Le app native contengono gia' i propri file: niente controllo.)
+ */
+declare const __APP_VERSION__: string;
+let avvisato = false;
+async function controllaAggiornamento(): Promise<void> {
+  if (avvisato || nativa || !import.meta.env.PROD) return;
+  try {
+    const r = await fetch(`./version.json?t=${Date.now()}`, { cache: 'no-store' });
+    if (!r.ok) return;
+    const { version } = (await r.json()) as { version?: unknown };
+    if (typeof version !== 'string' || version === __APP_VERSION__) return;
+    avvisato = true;
+    const barra = h('button', { type: 'button', class: 'aggiornamento' }, `Nuova versione ${version} disponibile — tocca per aggiornare`);
+    barra.addEventListener('click', () => {
+      SalvaTutto();
+      location.reload();
+    });
+    document.body.append(barra);
+  } catch {
+    /* offline: si riprova la prossima volta */
+  }
+}
+void controllaAggiornamento();
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible') void controllaAggiornamento();
+});
+
 void avvia();

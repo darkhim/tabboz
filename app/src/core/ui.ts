@@ -135,6 +135,8 @@ export function apriFinestra<T = void>(opts: OpzioniFinestra<T>): Promise<T | un
     el.setAttribute('role', 'dialog');
     const strato = h('div', { class: 'strato' }, el);
     let chiusa = false;
+    let sotto: HTMLElement | null = null;
+    let fuocoPrima: HTMLElement | null = null;
     const win: Finestra<T> = {
       el,
       body,
@@ -143,6 +145,11 @@ export function apriFinestra<T = void>(opts: OpzioniFinestra<T>): Promise<T | un
         if (chiusa) return;
         chiusa = true;
         strato.remove();
+        // La finestra sotto torna utilizzabile e riprende il fuoco della tastiera.
+        if (sotto) {
+          sotto.inert = false;
+          (fuocoPrima?.isConnected ? fuocoPrima : (sotto.querySelector('button') as HTMLElement | null))?.focus();
+        }
         resolve(result);
       },
     };
@@ -152,9 +159,19 @@ export function apriFinestra<T = void>(opts: OpzioniFinestra<T>): Promise<T | un
       controlli.append(x);
     }
     opts.build(win);
+    // Finestra modale: quella sotto non deve ricevere tocchi ne' il Tab della tastiera.
+    const strati = desktop().querySelectorAll(':scope > .strato');
+    sotto = (strati[strati.length - 1] as HTMLElement | undefined) ?? null;
+    fuocoPrima = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    if (sotto) sotto.inert = true;
     desktop().append(strato);
-    (el.querySelector('button.default') as HTMLElement | null)?.focus();
+    ((el.querySelector('button.default:not(:disabled)') ?? el.querySelector('.window-body button:not(:disabled)')) as HTMLElement | null)?.focus();
   });
+}
+
+/** Preferenza "testo grande" (Special > Configuration). */
+export function applicaTestoGrande(attivo: boolean): void {
+  document.documentElement.classList.toggle('testo-grande', attivo);
 }
 
 /**

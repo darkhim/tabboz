@@ -539,3 +539,107 @@ textarea {
 .largo .window {
   max-width: 360px;
 }
+
+/* ---------------- Bilancio, guida, aggiornamento, testo grande ---------------- */
+table.bilancio {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+table.bilancio td {
+  padding: 2px 0;
+}
+
+.destra {
+  text-align: right;
+  white-space: nowrap;
+}
+
+ul.traguardi {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+ul.traguardi li {
+  padding: 2px 0;
+  color: grey;
+}
+
+ul.traguardi li.fatto {
+  color: #000;
+}
+
+.guida {
+  max-height: 300px;
+  overflow-y: auto;
+  padding: 4px 6px;
+  background: #fff;
+  box-shadow:
+    inset -1px -1px #fff,
+    inset 1px 1px grey,
+    inset -2px -2px #dfdfdf,
+    inset 2px 2px #0a0a0a;
+}
+
+.guida p {
+  margin: 0 0 6px;
+}
+
+input[type='range'] {
+  flex: 1;
+  min-width: 0;
+}
+
+button.aggiornamento {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1000;
+  padding: 10px 8px calc(env(safe-area-inset-bottom) + 10px);
+  border: 0;
+  border-top: 2px solid #fff;
+  background: navy;
+  color: #fff;
+  font: bold 14px sans-serif;
+  box-shadow: none;
+  min-height: 0;
+  text-shadow: none;
+}
+
+/* Testo grande: caratteri di sistema piu' grandi al posto del font a pixel. */
+.testo-grande body,
+.testo-grande button,
+.testo-grande label,
+.testo-grande input,
+.testo-grande select,
+.testo-grande textarea,
+.testo-grande legend,
+.testo-grande .title-bar-text {
+  font-size: 13px;
+}
+
+/* Fuoco da tastiera ben visibile sulle voci di menu */
+.menu-titolo > span:focus-visible,
+.menu-tendina li:focus-visible {
+  outline: 1px dotted #000;
+  outline-offset: -2px;
+}
+
+dl.dizionario {
+  margin: 0;
+}
+
+dl.dizionario dt {
+  font-weight: bold;
+  margin-top: 6px;
+}
+
+dl.dizionario dt:first-child {
+  margin-top: 0;
+}
+
+dl.dizionario dd {
+  margin: 0 0 0 8px;
+}

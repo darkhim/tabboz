@@ -70,6 +70,7 @@ export async function Giorno(): Promise<void> {
   // Versione 2026: nell'originale Attesa non veniva mai decrementata, quindi i
   // soldi extra non venivano mai concessi. Ora cala di uno al giorno.
   if (G.Attesa > 0) G.Attesa--;
+  G.giorni_giocati++;
 
   G.x_giorno++;
   if (G.x_giorno > InfoMese[G.x_mese - 1].num_giorni) {
