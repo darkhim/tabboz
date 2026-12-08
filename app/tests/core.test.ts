@@ -40,4 +40,26 @@ describe('core', () => {
     expect(LoadString(10)).toBe('Andrea Bonomi');
     expect(LoadString(999999)).toBe('');
   });
+
+  it('versione 2026: Attesa cala di uno al giorno fino a zero', async () => {
+    const { Giorno } = await import('../src/game/tempo');
+    applicaSalvataggio(statoIniziale());
+    G.Attesa = 2;
+    await Giorno();
+    expect(G.Attesa).toBe(1);
+    await Giorno();
+    await Giorno();
+    expect(G.Attesa).toBe(0);
+  });
+
+  it('versione 2026: ResetMe assegna il nome in base al sesso corrente', async () => {
+    const { ResetMe } = await import('../src/game/principale');
+    applicaSalvataggio(statoIniziale());
+    G.sesso = 'F';
+    ResetMe(false);
+    expect(G.Nome).toBe('Nessuna');
+    G.sesso = 'M';
+    ResetMe(false);
+    expect(`${G.Nome} ${G.Cognome}`).toBe('Tizio Caio');
+  });
 });

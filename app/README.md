@@ -51,8 +51,8 @@ proprio prima di pubblicare sugli store.
 | `src/game/*.ts` | un modulo per ogni file C: `tempo`, `eventi`, `scooter`, `scuola`, `lavoro`, `tipa`, `disco`, `vestiti`, `telefono`, `tabimg`, più `principale` e `altro` (da `zarrosim.c`) |
 
 Dove il C chiamava `DialogBox()` o `MessageBox()` (bloccanti), il TypeScript usa
-`await`: l'ordine degli effetti resta quello originale. I bug storici del gioco sono
-riprodotti di proposito e commentati nel codice.
+`await`: l'ordine degli effetti resta quello originale. Dalla versione 2026.1 alcuni bug storici
+sono corretti (vedi il README principale); le correzioni sono commentate nel codice.
 
 ## Licenza
 
