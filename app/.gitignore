@@ -2,3 +2,4 @@ node_modules
 dist
 public/assets
 src/generated
+public/version.json

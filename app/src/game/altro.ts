@@ -9,8 +9,7 @@
 import { VERSION } from '../core/costanti';
 import { G, SalvaTutto, ao } from '../core/state';
 import {
-  MB_ICONINFORMATION, MB_OK, MessageBox, apriFinestra, h, img, pulsante, pulsanteOk,
-} from '../core/ui';
+  MB_ICONINFORMATION, MB_OK, MessageBox, apriFinestra, h, img, pulsante, pulsanteOk, MB_YESNO, MB_ICONQUESTION, IDYES, applicaTestoGrande } from '../core/ui';
 import { LoadString, TabbozPlaySound, bmp, icona, random } from '../core/util';
 import { ResetMe } from './principale';
 import { ScooterMem } from './scooter';
@@ -241,13 +240,41 @@ export async function Configuration(): Promise<void> {
         casella('Enable Timer', 'timer_active'),
       );
 
+      // Versione 2026: volume e testo grande.
+      const volume = h('input', { type: 'range', min: '0', max: '100', step: '10', value: String(G.volume), id: 'cfg_volume' });
+      volume.addEventListener('change', () => {
+        G.volume = Number(volume.value);
+        TabbozPlaySound(0); // anteprima
+      });
+      const grande = h('input', { type: 'checkbox', id: 'cfg_testo', checked: !!G.testo_grande });
+      grande.addEventListener('change', () => {
+        G.testo_grande = G.testo_grande ? 0 : 1;
+        applicaTestoGrande(!!G.testo_grande);
+      });
+      const comodita = h(
+        'fieldset',
+        null,
+        h('legend', null, 'Schermo e audio:'),
+        h('div', { class: 'field-row' }, h('label', { htmlFor: 'cfg_volume' }, 'Volume'), volume),
+        h('div', { class: 'field-row' }, grande, h('label', { htmlFor: 'cfg_testo' }, 'Testo grande')),
+      );
+
       win.body.append(
         skill,
         misc,
+        comodita,
         h(
           'div',
           { class: 'griglia2' },
-          pulsante('reset', () => FormatTabboz(false)),
+          pulsante('reset', async () => {
+            // Versione 2026: prima bastava un tocco sbagliato per azzerare la partita.
+            const r = await MessageBox(
+              'Vuoi davvero ricominciare da capo ? La partita in corso andra\' persa (puoi salvarla prima con File > Salva con nome).',
+              'Reset',
+              MB_YESNO | MB_ICONQUESTION,
+            );
+            if (r === IDYES) await FormatTabboz(false);
+          }),
           pulsante('OK', () => {
             SalvaTutto();
             win.close();
