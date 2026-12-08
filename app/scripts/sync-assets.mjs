@@ -23,6 +23,9 @@ cpSync(join(src, 'strings', 'strings.json'), join(gen, 'strings.json'));
 
 // Versione pubblicata: la pagina la rilegge per sapere se e' uscito un aggiornamento.
 const { version } = JSON.parse(readFileSync(join(here, '..', 'package.json'), 'utf8'));
-writeFileSync(join(here, '..', 'public', 'version.json'), JSON.stringify({ version }) + '\n');
+// `build` cambia a ogni pubblicazione: l'avviso di aggiornamento scatta anche
+// quando il numero di versione resta lo stesso.
+const build = (process.env.GITHUB_SHA ?? '').slice(0, 7) || Date.now().toString(36);
+writeFileSync(join(here, '..', 'public', 'version.json'), JSON.stringify({ version, build }) + '\n');
 
 console.log('assets sincronizzati');
