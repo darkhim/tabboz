@@ -6,4 +6,4 @@ export const TABACCAIO = 88;
 export const PALESTRA = 89;
 export const CELLULRABBONAM = 123;
 
-export const VERSION = 'Version 0.92q';
+export const VERSION = 'Version 2026.1';

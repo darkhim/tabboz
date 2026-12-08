@@ -66,6 +66,10 @@ const InfoVacanze: Vacanza[] = [
 
 /** Avanza di un giorno: calendario, stipendio, palestra, vacanze. */
 export async function Giorno(): Promise<void> {
+  // Versione 2026: nell'originale Attesa non veniva mai decrementata, quindi i
+  // soldi extra non venivano mai concessi. Ora cala di uno al giorno.
+  if (G.Attesa > 0) G.Attesa--;
+
   G.x_giorno++;
   if (G.x_giorno > InfoMese[G.x_mese - 1].num_giorni) {
     if (G.x_mese === 2 && G.x_anno_bisesto === 1 && G.x_giorno === 29) {
@@ -78,8 +82,9 @@ export async function Giorno(): Promise<void> {
 
   if (G.x_mese > 12) {
     G.x_mese = 1;
-    // Nel C c'e' scritto `x_anno_bisesto = +1` (non `+= 1`): riprodotto com'e'.
-    G.x_anno_bisesto = +1;
+    // Versione 2026: nel C c'era `x_anno_bisesto = +1` (non `+= 1`), per cui dal
+    // secondo anno in poi ogni anno risultava bisestile. Ora il ciclo e' di 4 anni.
+    G.x_anno_bisesto += 1;
     if (G.x_anno_bisesto > 3) G.x_anno_bisesto = 0;
   }
 
