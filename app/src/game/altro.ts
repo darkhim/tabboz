@@ -2,7 +2,8 @@
  * Tabboz Simulator
  * (C) Copyright 1997-2000 by Andrea Bonomi, Emanuele Caccialanza, Daniele Gazzarri
  * Porting TypeScript di zarrosim.c (About, Logo, Spegnimi, Configuration,
- * Porting TypeScript (C) 2026 Andrea Guglielmo — https://github.com/darkhim/tabboz
+ * Versione 2026 (riscrittura TypeScript, interfaccia touch, web/iOS/Android, correzioni)
+ * (C) 2026 Andrea Guglielmo — https://github.com/darkhim/tabboz
  * PersonalInfo, FormatTabboz). Licenza GNU GPL v3 o successiva.
  */
 import { VERSION } from '../core/costanti';
@@ -86,7 +87,7 @@ export async function About(): Promise<void> {
             'div',
             { class: 'col grow' },
             h('div', { class: 'grassetto' }, 'Tabboz simulator 32bit'),
-            h('div', null, `${VERSION}, porting TypeScript`),
+            h('div', null, `${VERSION} — web, iOS, Android`),
             h('div', null, `Copyright (C) 1997-2001 by ${LoadString(2)}`),
             h('div', null, 'Copyright (C) 2026 by Andrea Guglielmo'),
           ),
@@ -99,7 +100,7 @@ export async function About(): Promise<void> {
           h('div', { class: 'col' }, h('div', null, Andrea()), h('div', null, Caccia()), h('div', null, Daniele())),
           h('div', null, 'Beta testers:'),
           h('div', { class: 'col' }, h('div', null, LoadString(13)), h('div', null, LoadString(14))),
-          h('div', null, 'Porting 2026:'),
+          h('div', null, 'Versione 2026:'),
           h('div', null, 'Andrea Guglielmo'),
         ),
         h(
@@ -132,8 +133,8 @@ export async function Logo(fase_di_avvio: boolean): Promise<void> {
     build(win) {
       const timer = fase_di_avvio ? setTimeout(() => win.close(), 10000) : undefined; // 10 secondi
       const logo = img(bmp(1202));
-      // Riga aggiunta dal porting: il bitmap originale resta intatto.
-      const crediti = h('div', { class: 'logo-porting' }, 'Version 2026.1 — ©2026 Andrea Guglielmo (porting TypeScript)');
+      // Riga aggiunta dalla versione 2026: il bitmap originale resta intatto.
+      const crediti = h('div', { class: 'logo-porting' }, `${VERSION} — ©2026 Andrea Guglielmo`);
       const chiudi = (): void => {
         if (timer !== undefined) clearTimeout(timer);
         win.close();
@@ -322,14 +323,20 @@ export async function PersonalInfo(): Promise<void> {
 //*******************************************************************
 
 export async function FormatTabboz(firsttime: boolean): Promise<void> {
-  let tmpsesso: 'M' | 'F' = random(2) === 1 ? 'M' : 'F';
+  // Versione 2026: nessuna scelta preselezionata (prima era "Random" e bastava
+  // premere Start per ritrovarsi con un sesso tirato a sorte senza accorgersene).
+  let tmpsesso: 'M' | 'F' | null = null;
+  let tmpeuro = G.euro ? 1 : 0;
   await apriFinestra({
     title: 'Format - Tabboz',
     closable: !firsttime,
     build(win) {
-      const radio = (id: string, etichetta: string, scegli: () => void, checked = false) => {
-        const input = h('input', { type: 'radio', name: 'formato', id, checked });
-        input.addEventListener('change', scegli);
+      const radio = (id: string, etichetta: string, scegli: () => void, checked = false, gruppo = 'formato') => {
+        const input = h('input', { type: 'radio', name: gruppo, id, checked });
+        input.addEventListener('change', () => {
+          scegli();
+          start.disabled = tmpsesso === null;
+        });
         return h('div', { class: 'field-row' }, input, h('label', { htmlFor: id }, etichetta));
       };
       const spenta = (etichetta: string) => {
@@ -341,10 +348,17 @@ export async function FormatTabboz(firsttime: boolean): Promise<void> {
           h('label', { htmlFor: id }, etichetta),
         );
       };
-      const chiudi = pulsante('Close', () => {
-        if (firsttime) G.sesso = tmpsesso;
+      const chiudi = pulsante('Close', () => win.close());
+      const start = pulsante('Start', () => {
+        if (tmpsesso === null) return;
+        // Versione 2026: il sesso va impostato prima di ResetMe, altrimenti nome
+        // e cognome venivano scelti in base al sesso precedente.
+        G.sesso = tmpsesso;
+        ResetMe(false);
+        G.euro = tmpeuro;
         win.close();
-      });
+      }, 'default');
+      start.disabled = true;
       // Alla prima esecuzione non si puo' annullare: bisogna "formattare".
       chiudi.disabled = firsttime;
 
@@ -355,9 +369,16 @@ export async function FormatTabboz(firsttime: boolean): Promise<void> {
           'fieldset',
           null,
           h('legend', null, 'Format type'),
-          radio('fmt_random', 'Random', () => (tmpsesso = random(2) === 1 ? 'M' : 'F'), true),
-          radio('fmt_female', 'Female', () => (tmpsesso = 'F')),
-          radio('fmt_male', 'Male', () => (tmpsesso = 'M')),
+          radio('fmt_male', 'Male (tabbozzo)', () => (tmpsesso = 'M')),
+          radio('fmt_female', 'Female (tabbozza)', () => (tmpsesso = 'F')),
+          radio('fmt_random', 'Random', () => (tmpsesso = random(2) === 1 ? 'M' : 'F')),
+        ),
+        h(
+          'fieldset',
+          null,
+          h('legend', null, 'Currency'),
+          radio('fmt_lire', 'Lire', () => (tmpeuro = 0), tmpeuro === 0, 'valuta'),
+          radio('fmt_euro', 'Euro', () => (tmpeuro = 1), tmpeuro === 1, 'valuta'),
         ),
         h(
           'fieldset',
@@ -372,13 +393,7 @@ export async function FormatTabboz(firsttime: boolean): Promise<void> {
         h(
           'div',
           { class: 'griglia2' },
-          pulsante('Start', () => {
-            // Versione 2026: il sesso va impostato prima di ResetMe, altrimenti nome
-            // e cognome venivano scelti in base al sesso precedente.
-            G.sesso = tmpsesso;
-            ResetMe(false);
-            win.close();
-          }, 'default'),
+          start,
           chiudi,
         ),
       );

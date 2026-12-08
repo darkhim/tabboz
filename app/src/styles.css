@@ -472,3 +472,70 @@ table.carta td:first-child {
   font-weight: normal;
   font-size: 11px;
 }
+
+/* ---------------- Salvataggi ---------------- */
+button.slot {
+  text-align: left;
+  padding: 4px 8px;
+  height: auto;
+  line-height: 1.35;
+}
+
+.nascosto {
+  display: none;
+}
+
+textarea {
+  width: 100%;
+  margin: 4px 0;
+  resize: none;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+/* ---------------- Schermi larghi (tablet in orizzontale, computer) ----------------
+   La finestra principale passa a due colonne: figura a sinistra, tutto il resto a destra. */
+.largo .window.principale {
+  max-width: 560px;
+}
+
+.largo .window.principale > .window-body {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-areas:
+    'fig azioni'
+    'fig nome'
+    'fig dati'
+    'fig cal';
+  grid-template-rows: auto auto 1fr auto;
+  gap: 6px 8px;
+}
+
+.largo .window.principale .p-azioni {
+  grid-area: azioni;
+}
+
+.largo .window.principale .p-nome {
+  grid-area: nome;
+}
+
+.largo .window.principale .p-cal {
+  grid-area: cal;
+}
+
+.largo .window.principale .corpo-principale {
+  display: contents;
+}
+
+.largo .window.principale .figura {
+  grid-area: fig;
+  align-self: center;
+}
+
+.largo .window.principale .dati {
+  grid-area: dati;
+}
+
+.largo .window {
+  max-width: 360px;
+}
