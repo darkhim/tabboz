@@ -125,8 +125,9 @@ sono in [`app/README.md`](app/README.md).
 - **[andreax79/tabboz](https://github.com/andreax79/tabboz)** — sorgente originale e
   versione WebAssembly realizzata con [Novantotto](https://github.com/andreax79/novantotto),
   da cui questo repository è un fork
-- **[Andrea Guglielmo](https://github.com/darkhim)** — porting TypeScript, versione web/PWA e
-  app iOS e Android (2026)
+- **[Andrea Guglielmo](https://github.com/darkhim)** — autore della versione 2026:
+  riscrittura in TypeScript, interfaccia ridisegnata per il touch, versione web/PWA,
+  app iOS e Android, correzione dei bug storici
 - **[98.css](https://github.com/jdan/98.css)** — lo stile Windows 98
 - **[Capacitor](https://capacitorjs.com)** — il guscio per iOS e Android
 
