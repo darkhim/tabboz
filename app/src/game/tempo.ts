@@ -2,6 +2,7 @@
  * Tabboz Simulator
  * (C) Copyright 1997-2000 by Andrea Bonomi, Emanuele Caccialanza, Daniele Gazzarri
  * Porting TypeScript di tempo.c. Licenza GNU GPL v3 o successiva.
+ * Porting TypeScript (C) 2026 Andrea Guglielmo — https://github.com/darkhim/tabboz
  */
 import { G, ao, flags, un_una } from '../core/state';
 import {
