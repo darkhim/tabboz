@@ -13,8 +13,8 @@ android {
     defaultConfig {
         applicationId "io.github.darkhim.tabboz"
         minSdkVersion rootProject.ext.minSdkVersion
-        versionCode 20260300
-        versionName "2026.3"
+        versionCode 20260400
+        versionName "2026.4"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.

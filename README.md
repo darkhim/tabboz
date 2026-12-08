@@ -42,6 +42,16 @@ Questo fork lo riscrive da zero in **TypeScript**, partendo dal sorgente C origi
 - 💾 **Salvataggio automatico** sul dispositivo, funziona anche offline
 - 🧩 **Niente framework** — TypeScript e DOM, 37 kB compressi di JavaScript
 
+## Versione 2026.4
+
+- **TFR nel lavoro**: a ogni stipendio matura una quota (stipendio diviso 13,5, senza
+  trattenute) che viene liquidata quando il lavoro finisce, per dimissioni o
+  licenziamento, compresa la quota dei giorni lavorati dopo l'ultima paga. Il maturato
+  si vede nella finestra Lavoro.
+- Corretti quattro difetti della 2026.3: giorni giocati contati a ogni riapertura,
+  traguardi persi dentro una stessa finestra, suono d'avvio scartato su touch, testo
+  grande non applicato aprendo una partita salvata.
+
 ## Versione 2026.3
 
 - **Bilancio e traguardi** (Special → Bilancio): giorni giocati, record di soldi, fama,
