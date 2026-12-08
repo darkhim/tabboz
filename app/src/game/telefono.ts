@@ -1,6 +1,7 @@
 /*
  * Tabboz Simulator, (C) 1997-2000 Andrea Bonomi, Emanuele Caccialanza,
  * Daniele Gazzarri — porting TypeScript, licenza GNU GPL v3 o successiva.
+ * Porting TypeScript (C) 2026 Andrea Guglielmo — https://github.com/darkhim/tabboz
  *
  * File C di origine: telefono.c
  * Iniziato il 31 Marzo 1999

@@ -2,6 +2,7 @@
  * Tabboz Simulator
  * (C) Copyright 1997-2000 by Andrea Bonomi, Emanuele Caccialanza, Daniele Gazzarri
  * Porting TypeScript. Licenza GNU GPL v3 o successiva (vedi LICENSE).
+ * Porting TypeScript (C) 2026 Andrea Guglielmo — https://github.com/darkhim/tabboz
  *
  * Stato globale del gioco. I nomi dei campi sono quelli delle variabili
  * globali del sorgente C originale, per rendere il porting verificabile.

@@ -2,6 +2,7 @@
  * Tabboz Simulator
  * (C) Copyright 1997-2000 by Andrea Bonomi, Emanuele Caccialanza, Daniele Gazzarri
  * Porting TypeScript. Licenza GNU GPL v3 o successiva.
+ * Porting TypeScript (C) 2026 Andrea Guglielmo — https://github.com/darkhim/tabboz
  */
 import './styles.css';
 import { SalvaTutto } from './core/state';
