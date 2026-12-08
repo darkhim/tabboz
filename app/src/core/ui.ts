@@ -8,6 +8,8 @@
  * dove il C bloccava, qui si usa `await`.
  */
 
+import { vibra } from './piattaforma';
+
 export type Figlio = Node | string | number | null | undefined | false;
 
 type Props<K extends keyof HTMLElementTagNameMap> = Partial<
@@ -59,6 +61,7 @@ export function pulsante(
   b.addEventListener('click', () => {
     const chiave = b.closest('.strato') ?? globale;
     if (occupati.has(chiave)) return;
+    vibra();
     occupati.add(chiave);
     void Promise.resolve()
       .then(onClick)
@@ -152,6 +155,22 @@ export function apriFinestra<T = void>(opts: OpzioniFinestra<T>): Promise<T | un
     desktop().append(strato);
     (el.querySelector('button.default') as HTMLElement | null)?.focus();
   });
+}
+
+/**
+ * Tasto "indietro" (Android) / Esc: chiude la finestra in primo piano come se
+ * si premesse la sua X. Le finestre senza X (domande Si'/No, logo) restano aperte.
+ */
+export function indietro(): void {
+  const strati = desktop().querySelectorAll(':scope > .strato');
+  const cima = strati[strati.length - 1];
+  if (!cima) return;
+  const menuAperto = cima.querySelector('.menu-titolo.aperto > span') as HTMLElement | null;
+  if (menuAperto) {
+    menuAperto.click();
+    return;
+  }
+  (cima.querySelector('.title-bar-controls button[aria-label="Close"]') as HTMLElement | null)?.click();
 }
 
 // ---------------------------------------------------------------------------

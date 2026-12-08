@@ -38,8 +38,7 @@ npm run cap:ios        # apre Xcode
 npm run cap:android    # apre Android Studio
 ```
 
-L'identificativo dell'app (`appId`) è in `capacitor.config.ts`: va cambiato con uno
-proprio prima di pubblicare sugli store.
+L'identificativo dell'app (`appId` in `capacitor.config.ts`) è `io.github.darkhim.tabboz`.
 
 ## Struttura
 

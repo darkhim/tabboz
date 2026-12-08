@@ -62,4 +62,28 @@ describe('core', () => {
     ResetMe(false);
     expect(`${G.Nome} ${G.Cognome}`).toBe('Tizio Caio');
   });
+
+  it('salvataggi: un file importato viene ripulito dai valori non validi', async () => {
+    const { EsportaSalvataggio, ImportaSalvataggio } = await import('../src/core/state');
+    applicaSalvataggio(statoIniziale());
+    G.Soldi = 77;
+    const b = JSON.parse(EsportaSalvataggio('prova'));
+    expect(ImportaSalvataggio(JSON.stringify(b))).toBe(true);
+    expect(G.Soldi).toBe(77);
+
+    b.dati.Soldi = 'tanti';
+    b.dati.Fama = 9e9;
+    b.dati.Nome = 'X'.repeat(500);
+    b.dati.sconosciuto = 1;
+    b.dati.voti = [99, -1, 'a'];
+    expect(ImportaSalvataggio(JSON.stringify(b))).toBe(true);
+    expect(G.Soldi).toBe(10); // valore iniziale: quello del file non era un numero
+    expect(G.Fama).toBe(100);
+    expect(G.Nome.length).toBe(80);
+    expect('sconosciuto' in G).toBe(false);
+    expect(G.voti.slice(0, 3)).toEqual([0, 0, 0]);
+
+    expect(ImportaSalvataggio('non sono un salvataggio')).toBe(false);
+    expect(ImportaSalvataggio('{"formato":"altro","dati":{}}')).toBe(false);
+  });
 });

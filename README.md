@@ -42,14 +42,31 @@ Questo fork lo riscrive da zero in **TypeScript**, partendo dal sorgente C origi
 - 💾 **Salvataggio automatico** sul dispositivo, funziona anche offline
 - 🧩 **Niente framework** — TypeScript e DOM, 37 kB compressi di JavaScript
 
+## Versione 2026.2
+
+- **Apri / Salva con nome** — tre partite salvate sul dispositivo, più esportazione e
+  importazione su file (o copia-incolla) per spostare una partita tra dispositivi
+- **Schermata iniziale** — sesso del personaggio da scegliere esplicitamente (niente più
+  "Random" preselezionato) e scelta tra lire ed euro
+- **Timer** — come nell'originale, se lasci il gioco fermo sulla finestra principale
+  dopo un paio di minuti passa un giorno (si disattiva da Special → Configuration)
+- **Schermi larghi** — su tablet in orizzontale e computer la finestra principale è a
+  due colonne
+- **App native** — vibrazione al tocco, tasto indietro di Android (ed Esc da tastiera)
+  che chiude la finestra in primo piano, identificativo `io.github.darkhim.tabboz`
+- **Telefonata alla tipa** — senza credito e con meno di 5 in tasca i soldi non vanno
+  più sotto zero
+- **Controllo di fedeltà** — tutti i moduli sono stati riletti riga per riga contro il
+  sorgente C: tabelle, soglie, formule ed eventi coincidono
+
 ## Versione 2026.1
 
 Prima versione che si scosta dall'originale 0.92q, per correggere alcuni bug storici:
 
 - **Soldi extra in Famiglia** — l'attesa ora scende di un giorno alla volta: prima
   restava ferma e i soldi extra non arrivavano mai
-- **Voti a scuola** — la punizione per la corruzione fallita non porta più il voto
-  sotto zero
+- **Voti a scuola** — la corruzione fallita toglie 2 al voto solo se è sopra il 2, e
+  non lo porta più sotto zero
 - **Nome del personaggio** — riformattando il tabbozzo, nome e cognome seguono il
   sesso appena scelto e non quello precedente
 - **Anno bisestile** — torna ogni quattro anni, non più tutti gli anni dal secondo in poi
@@ -95,8 +112,8 @@ npm run cap:android    # apre Android Studio
 npm run cap:ios        # apre Xcode (serve un Mac)
 ```
 
-I progetti nativi sono in `app/android` e `app/ios`. Prima di pubblicare sugli store
-cambia l'`appId` in `app/capacitor.config.ts`.
+I progetti nativi sono in `app/android` e `app/ios`. L'identificativo dell'app è
+`io.github.darkhim.tabboz` (`appId` in `app/capacitor.config.ts`).
 
 ### Com'è organizzato
 
