@@ -72,17 +72,18 @@ if ('serviceWorker' in navigator && import.meta.env.PROD) {
  * server; se e' cambiata compare una barra che ricarica la pagina.
  * (Le app native contengono gia' i propri file: niente controllo.)
  */
-declare const __APP_VERSION__: string;
+declare const __APP_BUILD__: string;
 let avvisato = false;
 async function controllaAggiornamento(): Promise<void> {
   if (avvisato || nativa || !import.meta.env.PROD) return;
   try {
     const r = await fetch(`./version.json?t=${Date.now()}`, { cache: 'no-store' });
     if (!r.ok) return;
-    const { version } = (await r.json()) as { version?: unknown };
-    if (typeof version !== 'string' || version === __APP_VERSION__) return;
+    const { version, build } = (await r.json()) as { version?: unknown; build?: unknown };
+    if (typeof build !== 'string' || build === __APP_BUILD__ || avvisato) return;
     avvisato = true;
-    const barra = h('button', { type: 'button', class: 'aggiornamento' }, `Nuova versione ${version} disponibile — tocca per aggiornare`);
+    const quale = typeof version === 'string' ? ` (${version.replace(/\.0$/, '')})` : '';
+    const barra = h('button', { type: 'button', class: 'aggiornamento' }, `Nuova versione${quale} disponibile — tocca per aggiornare`);
     barra.addEventListener('click', () => {
       SalvaTutto();
       location.reload();
@@ -93,6 +94,11 @@ async function controllaAggiornamento(): Promise<void> {
   }
 }
 void controllaAggiornamento();
+// Una scheda lasciata aperta in primo piano non cambia mai visibilita': si
+// controlla anche a intervalli e quando la finestra torna attiva.
+setInterval(() => void controllaAggiornamento(), 5 * 60 * 1000);
+window.addEventListener('focus', () => void controllaAggiornamento());
+window.addEventListener('pageshow', () => void controllaAggiornamento());
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'visible') void controllaAggiornamento();
 });
