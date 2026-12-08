@@ -38,20 +38,44 @@ export function icona(nome: string): string {
 }
 
 const cacheAudio = new Map<number, HTMLAudioElement>();
+/** Suono chiesto prima che il browser permettesse l'audio (es. il jingle del logo). */
+let inAttesa: number | null = null;
+let sbloccato = false;
 
-/**
- * Suona l'effetto numero `n` (file tabsNNNN.wav). Controlla da sola
- * `sound_active`, quindi i moduli non devono ripetere il test.
- */
-export function TabbozPlaySound(n: number): void {
-  if (!G.sound_active || typeof Audio === 'undefined') return;
+function suona(n: number): Promise<void> {
   let a = cacheAudio.get(n);
   if (!a) {
     a = new Audio(`${BASE}wavs/tabs${String(n).padStart(4, '0')}.wav`);
     cacheAudio.set(n, a);
   }
+  a.volume = Math.max(0, Math.min(1, G.volume / 100));
   a.currentTime = 0;
-  void a.play().catch(() => {
-    /* file mancante o autoplay bloccato: il gioco prosegue in silenzio */
+  return a.play();
+}
+
+/**
+ * Suona l'effetto numero `n` (file tabsNNNN.wav). Controlla da sola
+ * `sound_active`, quindi i moduli non devono ripetere il test.
+ *
+ * I browser (iPhone in particolare) non lasciano partire l'audio prima del
+ * primo tocco: in quel caso il suono viene tenuto da parte e parte al primo tocco.
+ */
+export function TabbozPlaySound(n: number): void {
+  if (!G.sound_active || G.volume <= 0 || typeof Audio === 'undefined') return;
+  void suona(n).catch((e: unknown) => {
+    // NotAllowedError = autoplay bloccato; altri errori = file mancante: si prosegue in silenzio.
+    if (!sbloccato && e instanceof DOMException && e.name === 'NotAllowedError') inAttesa = n;
   });
+}
+
+if (typeof document !== 'undefined') {
+  const sblocca = (): void => {
+    sbloccato = true;
+    document.removeEventListener('pointerdown', sblocca, true);
+    document.removeEventListener('keydown', sblocca, true);
+    if (inAttesa !== null && G.sound_active && G.volume > 0) void suona(inAttesa).catch(() => undefined);
+    inAttesa = null;
+  };
+  document.addEventListener('pointerdown', sblocca, true);
+  document.addEventListener('keydown', sblocca, true);
 }

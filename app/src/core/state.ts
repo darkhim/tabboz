@@ -94,6 +94,19 @@ export interface GameState {
   STARTcmdShow: number;
   timer_active: number;
   sound_active: number;
+  // --- Versione 2026: preferenze e statistiche (non esistevano nell'originale) ---
+  /** volume degli effetti, 0-100 */
+  volume: number;
+  /** 1 = testo ingrandito */
+  testo_grande: number;
+  /** giorni passati dall'inizio della partita */
+  giorni_giocati: number;
+  max_soldi: number;
+  max_fama: number;
+  max_reputazione: number;
+  max_studio: number;
+  /** traguardi raggiunti, un bit ciascuno (vedi game/bilancio.ts) */
+  traguardi: number;
 }
 
 export const ATTESAMAX = 5;
@@ -122,6 +135,8 @@ export function statoIniziale(): GameState {
     CellularData: { dual: 0, fama: 0, stato: -1, prezzo: 0, nome: '' },
     AbbonamentData: { abbonamento: 0, dualonly: 0, creditorest: -1, fama: 0, prezzo: 0, nome: '' },
     euro: 0, sesso: 'M', STARTcmdShow: 1, timer_active: 1, sound_active: 1,
+    volume: 100, testo_grande: 0,
+    giorni_giocati: 0, max_soldi: 0, max_fama: 0, max_reputazione: 0, max_studio: 0, traguardi: 0,
   };
 }
 
@@ -212,6 +227,7 @@ export function applicaSalvataggio(dati: unknown): void {
     G[k] = vvc(G[k]);
   }
   G.sesso = G.sesso === 'F' ? 'F' : 'M';
+  G.volume = vvc(G.volume);
 }
 
 // ---------------------------------------------------------------------------

@@ -42,6 +42,18 @@ Questo fork lo riscrive da zero in **TypeScript**, partendo dal sorgente C origi
 - 💾 **Salvataggio automatico** sul dispositivo, funziona anche offline
 - 🧩 **Niente framework** — TypeScript e DOM, 37 kB compressi di JavaScript
 
+## Versione 2026.3
+
+- **Bilancio e traguardi** (Special → Bilancio): giorni giocati, record di soldi, fama,
+  reputazione e profitto, e dieci traguardi da sbloccare.
+- **Come si gioca** e **Dizionario 1998 → oggi** (menu Help): una guida rapida e il
+  significato di *sizze*, *gibbotto*, *due di picche*… con l'equivalente di oggi.
+- **Volume** regolabile e suoni che partono anche se richiesti prima del primo tocco.
+- **Testo grande**, menu usabile da tastiera, conferma prima del reset della partita.
+- **Avviso di nuova versione** nella web app rimasta aperta a lungo.
+- **APK Android scaricabile** dalla [pagina delle release](https://github.com/darkhim/tabboz/releases/latest).
+- Test automatici più profondi: partite simulate di tre anni con controlli di coerenza.
+
 ## Versione 2026.2
 
 - **Apri / Salva con nome** — tre partite salvate sul dispositivo, più esportazione e
@@ -77,7 +89,7 @@ Prima versione che si scosta dall'originale 0.92q, per correggere alcuni bug sto
 | --- | --- |
 | **Browser** | Apri <https://darkhim.github.io/tabboz/> |
 | **iPhone / iPad** | Apri il link in Safari → Condividi → *Aggiungi a Home* |
-| **Android** | Apri il link in Chrome → menu → *Installa app*, oppure scarica l'APK di debug dagli [artifact della build](https://github.com/darkhim/tabboz/actions/workflows/native.yml) |
+| **Android** | Apri il link in Chrome → menu → *Installa app*, oppure scarica l'APK dalla [pagina delle release](https://github.com/darkhim/tabboz/releases/latest) (build di debug: per passare a una versione successiva va disinstallata la precedente, quindi prima esporta la partita da File → Salva con nome) |
 
 ## Cosa c'è dentro
 
@@ -133,7 +145,7 @@ sono in [`app/README.md`](app/README.md).
 ## Automazioni
 
 - **Deploy web** — a ogni push compila `app/` e pubblica il sito su GitHub Pages
-- **Native apps** — compila l'APK Android di debug e verifica la build iOS
+- **Native apps** — compila l'APK Android di debug e verifica la build iOS; su `main` pubblica l'APK nella release `v<versione>`
 
 ## Crediti
 
