@@ -80,6 +80,10 @@ export function ResetMe(primavolta: boolean): void {
   if (G.sesso === 'F') {
     G.Nome = 'Nessuna';
     G.Cognome = 'In Particolare';
+  } else if (G.Nome === 'Nessuna' && G.Cognome === 'In Particolare') {
+    // Versione 2026: tornando da tabbozza a tabbozzo restava il nome femminile.
+    G.Nome = 'Tizio';
+    G.Cognome = 'Caio';
   }
 
   G.sizze = 0;

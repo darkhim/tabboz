@@ -87,8 +87,8 @@ export async function About(): Promise<void> {
             { class: 'col grow' },
             h('div', { class: 'grassetto' }, 'Tabboz simulator 32bit'),
             h('div', null, `${VERSION}, porting TypeScript`),
-            h('div', null, 'Copyright (C) 1997-2001 by'),
-            h('div', null, LoadString(2)),
+            h('div', null, `Copyright (C) 1997-2001 by ${LoadString(2)}`),
+            h('div', null, 'Copyright (C) 2026 by Andrea Guglielmo'),
           ),
         ),
         h('div', { class: 'col centro' }, logo),
@@ -133,7 +133,7 @@ export async function Logo(fase_di_avvio: boolean): Promise<void> {
       const timer = fase_di_avvio ? setTimeout(() => win.close(), 10000) : undefined; // 10 secondi
       const logo = img(bmp(1202));
       // Riga aggiunta dal porting: il bitmap originale resta intatto.
-      const crediti = h('div', { class: 'logo-porting' }, 'Porting TypeScript 2026: Andrea Guglielmo');
+      const crediti = h('div', { class: 'logo-porting' }, 'Version 2026.1 — ©2026 Andrea Guglielmo (porting TypeScript)');
       const chiudi = (): void => {
         if (timer !== undefined) clearTimeout(timer);
         win.close();
@@ -373,10 +373,10 @@ export async function FormatTabboz(firsttime: boolean): Promise<void> {
           'div',
           { class: 'griglia2' },
           pulsante('Start', () => {
-            ResetMe(false);
+            // Versione 2026: il sesso va impostato prima di ResetMe, altrimenti nome
+            // e cognome venivano scelti in base al sesso precedente.
             G.sesso = tmpsesso;
-            // ResetMe assegna nome e cognome in base al sesso *precedente*,
-            // esattamente come nel sorgente originale.
+            ResetMe(false);
             win.close();
           }, 'default'),
           chiudi,
