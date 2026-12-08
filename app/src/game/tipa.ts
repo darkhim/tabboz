@@ -160,7 +160,9 @@ export async function Tipa(): Promise<void> {
           TabbozPlaySound(602);
           // 5 Maggio 1999 - Telefono di casa o telefonino ???
           if (G.AbbonamentData.creditorest >= 2 && G.CellularData.stato > -1) G.AbbonamentData.creditorest -= 2;
-          else G.Soldi -= 5;
+          // Versione 2026: con il telefonino senza credito e meno di 5 in tasca i soldi
+          // andavano sotto zero (nel C, senza segno, diventavano miliardi).
+          else G.Soldi = Math.max(0, G.Soldi - 5);
 
           if (G.Rapporti <= 60) G.Rapporti++;
         }

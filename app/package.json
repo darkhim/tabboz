@@ -1,11 +1,15 @@
 {
   "name": "tabboz-simulator",
   "private": true,
-  "version": "2026.1.0",
+  "version": "2026.2.0",
   "description": "Tabboz Simulator - versione 2026 per web, iOS e Android",
   "license": "GPL-3.0-or-later",
   "author": "Andrea Guglielmo (https://github.com/darkhim)",
-  "contributors": ["Andrea Bonomi", "Emanuele Caccialanza", "Daniele Gazzarri"],
+  "contributors": [
+    "Andrea Bonomi",
+    "Emanuele Caccialanza",
+    "Daniele Gazzarri"
+  ],
   "type": "module",
   "scripts": {
     "assets": "node scripts/sync-assets.mjs",
@@ -25,7 +29,9 @@
   },
   "dependencies": {
     "@capacitor/android": "^9.1.1",
+    "@capacitor/app": "^9.0.2",
     "@capacitor/core": "^9.1.1",
+    "@capacitor/haptics": "^9.0.0",
     "@capacitor/ios": "^9.1.1",
     "98.css": "^0.1.21"
   }

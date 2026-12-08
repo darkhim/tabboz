@@ -7,15 +7,23 @@
  */
 import './styles.css';
 import { SalvaTutto } from './core/state';
-import { h } from './core/ui';
+import { collegaIndietro } from './core/piattaforma';
+import { h, indietro } from './core/ui';
 import { InitTabboz, TabbozWndProc } from './game/principale';
 
-/** Larghezza logica su cui e' disegnata l'interfaccia. */
+/** Dimensioni logiche su cui e' disegnata l'interfaccia: telefono (una colonna)... */
 const LARGHEZZA = 328;
 const ALTEZZA = 500;
+/** ...e schermi larghi (tablet in orizzontale, computer): finestra principale a due colonne. */
+const LARGHEZZA_LARGA = 600;
+const ALTEZZA_LARGA = 400;
 
 function regolaZoom(): void {
-  const z = Math.min(window.innerWidth / LARGHEZZA, window.innerHeight / ALTEZZA);
+  const w = window.innerWidth;
+  const hh = window.innerHeight;
+  const largo = w >= 700 && w / hh >= 1.25;
+  document.documentElement.classList.toggle('largo', largo);
+  const z = largo ? Math.min(w / LARGHEZZA_LARGA, hh / ALTEZZA_LARGA) : Math.min(w / LARGHEZZA, hh / ALTEZZA);
   document.documentElement.style.setProperty('--zoom', String(Math.max(1, Math.min(z, 2.5))));
 }
 
@@ -42,6 +50,7 @@ async function avvia(): Promise<void> {
 
 regolaZoom();
 window.addEventListener('resize', regolaZoom);
+collegaIndietro(indietro);
 // Su mobile l'app puo' essere chiusa senza preavviso: salva quando va in background.
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'hidden') SalvaTutto();

@@ -16,6 +16,7 @@ import {
   type Finestra,
 } from '../core/ui';
 import { LoadString, MostraSoldi, TabbozPlaySound, bmp, icona, random } from '../core/util';
+import { Apri, SalvaConNome } from './salvataggi';
 import { About, Configuration, FormatTabboz, Logo, PersonalInfo, Spegnimi } from './altro';
 import { Disco } from './disco';
 import { Evento } from './eventi';
@@ -501,8 +502,8 @@ export async function TabbozWndProc(): Promise<void> {
         {
           label: 'File',
           voci: [
-            { label: 'Apri...', disabilitata: true },
-            { label: 'Salva con nome...', disabilitata: true },
+            { label: 'Apri...', azione: Apri },
+            { label: 'Salva con nome...', azione: SalvaConNome },
             null,
             { label: 'Chiudi...', azione: () => chiudi(win) },
           ],
@@ -556,13 +557,13 @@ export async function TabbozWndProc(): Promise<void> {
       win.body.append(
         h(
           'div',
-          { class: 'griglia4' },
+          { class: 'griglia4 p-azioni' },
           pulsante('Scooter', esegui(Scooter)),
           pulsante('Negozi', esegui(Vestiti)),
           pulsante('Disco', esegui(Disco)),
           pulsante('Scuola', esegui(scuola)),
         ),
-        h('div', { class: 'row' }, h('span', null, 'Nome'), nome, pulsante('Lavoro', esegui(Lavoro))),
+        h('div', { class: 'row p-nome' }, h('span', null, 'Nome'), nome, pulsante('Lavoro', esegui(Lavoro))),
         h(
           'div',
           { class: 'row corpo-principale' },
@@ -581,12 +582,41 @@ export async function TabbozWndProc(): Promise<void> {
             statoscooter.el,
           ),
         ),
-        h('div', { class: 'row' }, calendario, pulsante('About', esegui(About))),
+        h('div', { class: 'row p-cal' }, calendario, pulsante('About', esegui(About))),
       );
 
       // Il click sulla figura (tabimg) puo' cambiare lo stato: riallinea i dati.
       figura.el.addEventListener('tabboz-aggiorna', aggiorna);
       aggiorna();
+
+      /*
+       * Timer (9 giugno 1998): nell'originale, con la finestra ridotta a icona,
+       * dopo un minuto passava un giorno e la finestra tornava in primo piano.
+       * Qui "a icona" diventa "nessuno tocca il gioco": con la sola finestra
+       * principale aperta e la pagina visibile, dopo due controlli a vuoto
+       * (uno al minuto) passa un giorno.
+       */
+      let t_random = 1;
+      const riposo = (): void => {
+        t_random = 1;
+      };
+      const giornoDaTimer = pulsante('', esegui(Giorno));
+      const timer = setInterval(() => {
+        if (!win.el.isConnected) {
+          clearInterval(timer);
+          document.removeEventListener('pointerdown', riposo);
+          return;
+        }
+        if (G.timer_active !== 1 || document.visibilityState !== 'visible') return;
+        if (document.querySelectorAll('#desktop > .strato').length !== 1) return;
+        if (t_random > 0) {
+          t_random--; // Per un altro minuto siamo a posto...
+          return;
+        }
+        t_random = 1;
+        giornoDaTimer.click();
+      }, 60000);
+      document.addEventListener('pointerdown', riposo);
     },
   });
 }

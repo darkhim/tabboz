@@ -97,9 +97,9 @@ export async function Scuola(): Promise<void> {
               G.voti[scelta] += 3;
               if (G.voti[scelta] > 10) G.voti[scelta] = 10;
             } else {
-              /* Versione 2026: nell'originale la condizione era "< 2" e il voto poteva
-                 diventare negativo; ora la punizione non scende sotto lo zero. */
-              G.voti[scelta] = Math.max(0, G.voti[scelta] - 2);
+              /* Versione 2026: nell'originale la condizione era "< 2" (voto negativo, e
+                 nessuna punizione per i voti alti). Ora e' "> 2", come nella minaccia fallita. */
+              if (G.voti[scelta] > 2) G.voti[scelta] -= 2;
               await MessageBox(
                 'Cosa ??? Prima cerchi di corrompermi, poi si scopre che non hai abbastanza soldi !!!',
                 'Errore critico',

@@ -1,4 +1,4 @@
-package org.tabboz.simulator;
+package io.github.darkhim.tabboz;
 
 import android.os.Bundle;
 import androidx.activity.EdgeToEdge;
