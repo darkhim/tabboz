@@ -13,9 +13,9 @@ import {
 import {
   IDYES, MB_ICONHAND, MB_ICONINFORMATION, MB_ICONQUESTION, MB_ICONSTOP, MB_OK, MB_YESNO,
   MessageBox, apriFinestra, campo, h, img, pulsante, pulsanteOk,
-  type Finestra, applicaTestoGrande } from '../core/ui';
+  type Finestra, applicaTestoGrande, impostaDopoAzione } from '../core/ui';
 import { LoadString, MostraSoldi, TabbozPlaySound, bmp, icona, random } from '../core/util';
-import { Bilancio, Dizionario, Guida, aggiornaBilancio, annunciaTraguardi } from './bilancio';
+import { Bilancio, Dizionario, Guida, aggiornaBilancio, annunciaTraguardi, azzeraAnnunci } from './bilancio';
 import { Apri, SalvaConNome } from './salvataggi';
 import { About, Configuration, FormatTabboz, Logo, PersonalInfo, Spegnimi } from './altro';
 import { Disco } from './disco';
@@ -132,6 +132,7 @@ export async function InitTabboz(): Promise<void> {
   // Per evitare che avanzi di giorno ogni volta che si apre il programma
   G.x_giorno--;
   G.x_giornoset--;
+  G.giorni_giocati--; // ...e che conti come giorno giocato
   await Giorno();
 
   applicaTestoGrande(!!G.testo_grande);
@@ -493,9 +494,9 @@ export async function TabbozWndProc(): Promise<void> {
       /** Esegue un'attivita' e poi aggiorna la finestra principale. */
       const esegui = (f: () => Promise<void>) => async () => {
         await f();
-        const nuovi = aggiornaBilancio();
+        aggiornaBilancio();
         aggiorna();
-        await annunciaTraguardi(nuovi);
+        await annunciaTraguardi();
       };
 
       const scuola = async () => {
@@ -601,6 +602,10 @@ export async function TabbozWndProc(): Promise<void> {
       // Il click sulla figura (tabimg) puo' cambiare lo stato: riallinea i dati.
       figura.el.addEventListener('tabboz-aggiorna', aggiorna);
       aggiornaBilancio(); // partite salvate prima dei traguardi: allinea senza annunci
+      azzeraAnnunci();
+      // Record e traguardi vanno rilevati dopo ogni singola azione, non solo al
+      // ritorno alla finestra principale (es. scooter comprato e rivenduto).
+      impostaDopoAzione(() => void aggiornaBilancio());
       aggiorna();
 
       /*

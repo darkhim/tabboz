@@ -35,6 +35,9 @@ export const TRAGUARDI: Traguardo[] = [
  * Aggiorna i massimi e ritorna i traguardi appena raggiunti.
  * Va chiamata dopo ogni azione (la chiama la finestra principale).
  */
+/** Traguardi raggiunti ma non ancora annunciati al giocatore. */
+let daAnnunciare: Traguardo[] = [];
+
 export function aggiornaBilancio(): Traguardo[] {
   G.max_soldi = Math.max(G.max_soldi, G.Soldi);
   G.max_fama = Math.max(G.max_fama, G.Fama);
@@ -48,11 +51,19 @@ export function aggiornaBilancio(): Traguardo[] {
       nuovi.push(t);
     }
   });
+  daAnnunciare.push(...nuovi);
   return nuovi;
 }
 
+/** Scarta gli annunci in sospeso (partite salvate prima dei traguardi). */
+export function azzeraAnnunci(): void {
+  daAnnunciare = [];
+}
+
 /** Avvisa dei traguardi appena raggiunti (uno alla volta). */
-export async function annunciaTraguardi(nuovi: Traguardo[]): Promise<void> {
+export async function annunciaTraguardi(): Promise<void> {
+  const nuovi = daAnnunciare;
+  daAnnunciare = [];
   for (const t of nuovi) {
     await MessageBox(`Traguardo raggiunto: ${t.nome} !\n${t.descrizione}.`, 'Bilancio', MB_OK | MB_ICONINFORMATION);
   }

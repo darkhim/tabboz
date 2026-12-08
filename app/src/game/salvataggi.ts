@@ -30,6 +30,7 @@ import {
   apriFinestra,
   h,
   pulsante,
+  applicaTestoGrande,
 } from '../core/ui';
 import { consegnaFile, copiaTesto } from '../core/piattaforma';
 import { MostraSoldi } from '../core/util';
@@ -49,6 +50,7 @@ function quando(ms: number): string {
 function partitaCaricata(): void {
   CalcolaStudio();
   flags.TabbozRedraw = 1;
+  applicaTestoGrande(!!G.testo_grande);
   SalvaTutto();
 }
 
