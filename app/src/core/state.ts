@@ -2,7 +2,8 @@
  * Tabboz Simulator
  * (C) Copyright 1997-2000 by Andrea Bonomi, Emanuele Caccialanza, Daniele Gazzarri
  * Porting TypeScript. Licenza GNU GPL v3 o successiva (vedi LICENSE).
- * Porting TypeScript (C) 2026 Andrea Guglielmo — https://github.com/darkhim/tabboz
+ * Versione 2026 (riscrittura TypeScript, interfaccia touch, web/iOS/Android, correzioni)
+ * (C) 2026 Andrea Guglielmo — https://github.com/darkhim/tabboz
  *
  * Stato globale del gioco. I nomi dei campi sono quelli delle variabili
  * globali del sorgente C originale, per rendere il porting verificabile.
@@ -177,18 +178,138 @@ export function CaricaTutto(): boolean {
   }
 }
 
-/** Applica un salvataggio (anche parziale o di versione precedente) allo stato. */
-export function applicaSalvataggio(dati: Partial<GameState>): void {
+/**
+ * Copia da `dati` solo i campi previsti e del tipo giusto: un salvataggio puo'
+ * arrivare da un file esterno (importazione), quindi non ci si fida del contenuto.
+ */
+function sanifica<T extends object>(base: T, dati: unknown): T {
+  const out = { ...base } as Record<string, unknown>;
+  if (typeof dati !== 'object' || dati === null) return out as T;
+  const d = dati as Record<string, unknown>;
+  for (const [k, v0] of Object.entries(base)) {
+    const v = d[k];
+    if (typeof v0 === 'number') {
+      if (typeof v === 'number' && Number.isFinite(v)) out[k] = Math.trunc(v);
+    } else if (typeof v0 === 'string') {
+      if (typeof v === 'string') out[k] = v.slice(0, 80);
+    } else if (Array.isArray(v0)) {
+      // i voti vengono validati a parte
+    } else if (typeof v0 === 'object' && v0 !== null) {
+      out[k] = sanifica(v0, v);
+    }
+  }
+  return out as T;
+}
+
+/** Applica un salvataggio (anche parziale, di versione precedente o importato) allo stato. */
+export function applicaSalvataggio(dati: unknown): void {
   const base = statoIniziale();
-  Object.assign(G, base, dati);
-  G.ScooterData = { ...base.ScooterData, ...dati.ScooterData };
-  G.CellularData = { ...base.CellularData, ...dati.CellularData };
-  G.AbbonamentData = { ...base.AbbonamentData, ...dati.AbbonamentData };
-  G.voti = base.voti.map((_, i) => vvcVoto(dati.voti?.[i]));
+  const d = (typeof dati === 'object' && dati !== null ? dati : {}) as { voti?: unknown };
+  Object.assign(G, sanifica(base, dati));
+  const voti = Array.isArray(d.voti) ? d.voti : [];
+  G.voti = base.voti.map((_, i) => vvcVoto(voti[i]));
   for (const k of ['Reputazione', 'Studio', 'Fama', 'Rapporti', 'Stato', 'FigTipa', 'Fortuna'] as const) {
     G[k] = vvc(G[k]);
   }
   G.sesso = G.sesso === 'F' ? 'F' : 'M';
+}
+
+// ---------------------------------------------------------------------------
+// Salvataggi con nome (menu File > Apri / Salva con nome) e file esportati
+// ---------------------------------------------------------------------------
+
+export const NUM_SLOT = 3;
+
+export interface InfoSlot {
+  /** descrizione leggibile: nome, soldi, data di gioco */
+  titolo: string;
+  /** quando e' stato salvato (millisecondi dal 1970) */
+  quando: number;
+}
+
+interface Busta {
+  formato: 'tabboz-save';
+  versione: 1;
+  titolo: string;
+  quando: number;
+  dati: GameState;
+}
+
+function busta(titolo: string): Busta {
+  return { formato: 'tabboz-save', versione: 1, titolo, quando: Date.now(), dati: G };
+}
+
+function leggiBusta(raw: string | null | undefined): Busta | null {
+  if (!raw) return null;
+  try {
+    const b = JSON.parse(raw) as Partial<Busta>;
+    if (b && b.formato === 'tabboz-save' && typeof b.dati === 'object' && b.dati !== null) {
+      return {
+        formato: 'tabboz-save',
+        versione: 1,
+        titolo: typeof b.titolo === 'string' ? b.titolo.slice(0, 80) : '',
+        quando: typeof b.quando === 'number' && Number.isFinite(b.quando) ? b.quando : 0,
+        dati: b.dati,
+      };
+    }
+  } catch {
+    /* non e' JSON */
+  }
+  return null;
+}
+
+const chiaveSlot = (n: number): string => `tabboz.slot.${n}`;
+
+/** Informazioni sugli slot (null = vuoto). */
+export function elencoSlot(): (InfoSlot | null)[] {
+  const out: (InfoSlot | null)[] = [];
+  for (let n = 1; n <= NUM_SLOT; n++) {
+    let b: Busta | null = null;
+    try {
+      b = leggiBusta(archivio()?.getItem(chiaveSlot(n)));
+    } catch {
+      b = null;
+    }
+    out.push(b ? { titolo: b.titolo, quando: b.quando } : null);
+  }
+  return out;
+}
+
+export function SalvaSlot(n: number, titolo: string): boolean {
+  try {
+    const a = archivio();
+    if (!a) return false;
+    a.setItem(chiaveSlot(n), JSON.stringify(busta(titolo)));
+    return true;
+  } catch (e) {
+    console.warn('Tabboz: salvataggio non riuscito', e);
+    return false;
+  }
+}
+
+export function CaricaSlot(n: number): boolean {
+  let b: Busta | null = null;
+  try {
+    b = leggiBusta(archivio()?.getItem(chiaveSlot(n)));
+  } catch {
+    b = null;
+  }
+  if (!b) return false;
+  applicaSalvataggio(b.dati);
+  return true;
+}
+
+/** Testo di un file di salvataggio esportabile. */
+export function EsportaSalvataggio(titolo: string): string {
+  return JSON.stringify(busta(titolo));
+}
+
+/** Carica un salvataggio esportato. Ritorna false se il testo non e' un salvataggio valido. */
+export function ImportaSalvataggio(testo: string): boolean {
+  const b = leggiBusta(testo.trim());
+  if (!b) return false;
+  applicaSalvataggio(b.dati);
+  return true;
 }
 
 function vvcVoto(v: unknown): number {

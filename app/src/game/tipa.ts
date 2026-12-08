@@ -1,7 +1,8 @@
 /*
  * Tabboz Simulator, (C) 1997-2000 Andrea Bonomi, Emanuele Caccialanza,
  * Daniele Gazzarri — porting TypeScript, licenza GNU GPL v3 o successiva.
- * Porting TypeScript (C) 2026 Andrea Guglielmo — https://github.com/darkhim/tabboz
+ * Versione 2026 (riscrittura TypeScript, interfaccia touch, web/iOS/Android, correzioni)
+ * (C) 2026 Andrea Guglielmo — https://github.com/darkhim/tabboz
  *
  * File C di origine: tipa.c
  * (31 Maggio 1999 - Conversione Tabbozzo -> Tabbozza)
@@ -159,7 +160,9 @@ export async function Tipa(): Promise<void> {
           TabbozPlaySound(602);
           // 5 Maggio 1999 - Telefono di casa o telefonino ???
           if (G.AbbonamentData.creditorest >= 2 && G.CellularData.stato > -1) G.AbbonamentData.creditorest -= 2;
-          else G.Soldi -= 5;
+          // Versione 2026: con il telefonino senza credito e meno di 5 in tasca i soldi
+          // andavano sotto zero (nel C, senza segno, diventavano miliardi).
+          else G.Soldi = Math.max(0, G.Soldi - 5);
 
           if (G.Rapporti <= 60) G.Rapporti++;
         }
