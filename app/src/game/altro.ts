@@ -112,7 +112,7 @@ export async function About(): Promise<void> {
             "Questo programma contiene un linguaggio talvolta offensivo; ogni riferimento a persone e cose e' puramente casuale.",
           ),
         ),
-        h('p', { class: 'testo' }, 'http://github.com/andreax79/tabboz\nhttp://github.com/darkhim/tabboz\nSoftware libero, licenza GNU GPL v3.'),
+        h('p', { class: 'testo' }, 'http://github.com/darkhim/tabboz\nSoftware libero, licenza GNU GPL v3.'),
         h('div', { class: 'griglia2' }, pulsante('Norme di utilizzo', Atinom), pulsanteOk(win)),
       );
     },
