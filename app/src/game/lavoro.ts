@@ -28,6 +28,7 @@ import {
   type Finestra,
 } from '../core/ui';
 import { Evento } from './eventi';
+import { liquidaTFR } from './tfr';
 
 // numeroditta, impegno, stipendio, giorni_di_lavoro sono in G.
 
@@ -624,6 +625,7 @@ export async function GiornoDiLavoro(s: string): Promise<boolean> {
 interface CampiLavoro {
   ditta: HTMLElement; // 105
   stipendio: Campo; // 106
+  tfr: Campo; // versione 2026
   impegno: Campo; // 107
   soldi: Campo; // 104
 }
@@ -641,6 +643,7 @@ export async function Lavoro(): Promise<void> {
         impegno: campo('Impegno:'),
         soldi: campo('Soldi:'),
         stipendio: campo('Stipendio:'),
+        tfr: campo('TFR maturato:'),
       };
       const aggiorna = (): void => AggiornaLavoro(campi);
 
@@ -751,6 +754,7 @@ export async function Lavoro(): Promise<void> {
         );
 
         if (accetto === IDYES) {
+          await liquidaTFR(); // Versione 2026
           G.numeroditta = 0;
           G.impegno = 0;
           G.giorni_di_lavoro = 0;
@@ -851,7 +855,7 @@ export async function Lavoro(): Promise<void> {
           img(bmp(1254)),
           h(
             'div',
-            { class: 'azioni' },
+            { class: 'azioni due' },
             pulsante('Cerca lavoro', cerca), // 110
             pulsante('Licenziati', licenziati), // 111
             pulsante('Informazioni', informazioni), // 114
@@ -867,6 +871,7 @@ export async function Lavoro(): Promise<void> {
             campi.impegno.el,
             campi.soldi.el,
             campi.stipendio.el,
+            campi.tfr.el,
           ),
           pulsanteOk(win),
         ),
@@ -995,10 +1000,12 @@ function AggiornaLavoro(c: CampiLavoro): void {
     c.ditta.textContent = ''; // Ditta
     c.stipendio.set(''); // Stipendio
     c.impegno.set(''); // Impegno
+    c.tfr.set('');
   } else {
     c.ditta.textContent = LavoroMem[G.numeroditta].nome; // Ditta
     c.stipendio.set(MostraSoldi(G.stipendio)); // Stipendio
     c.impegno.set(`${G.impegno}/100`); // Impegno
+    c.tfr.set(MostraSoldi(G.tfr));
   }
   c.soldi.set(MostraSoldi(G.Soldi));
 }

@@ -13,6 +13,7 @@ import {
 import { LoadString, TabbozPlaySound, bmp, random } from '../core/util';
 import { CalcolaStudio, MaterieNomi } from './scuola';
 import { Giorno } from './tempo';
+import { liquidaTFR } from './tfr';
 import { DueDonne, tipaTemp } from './tipa';
 
 /** EVENTI CASUALI: avanza di un giorno e applica gli effetti quotidiani. */
@@ -103,6 +104,7 @@ export async function Evento(): Promise<void> {
     i = random(G.impegno * 2 + G.Fortuna * 3);
     if (i < 2) {
       // perdi il lavoro
+      const perso = { stipendio: G.stipendio, giorni: G.giorni_di_lavoro };
       G.impegno = 0;
       G.giorni_di_lavoro = 0;
       G.stipendio = 0;
@@ -113,6 +115,12 @@ export async function Evento(): Promise<void> {
         'Perdi il lavoro...',
         MB_OK | MB_ICONSTOP,
       );
+      // Versione 2026: anche da licenziato ti spetta il TFR.
+      G.stipendio = perso.stipendio;
+      G.giorni_di_lavoro = perso.giorni;
+      await liquidaTFR();
+      G.stipendio = 0;
+      G.giorni_di_lavoro = 0;
     }
   }
 

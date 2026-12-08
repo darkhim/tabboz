@@ -50,6 +50,7 @@ export function ResetMe(primavolta: boolean): void {
   G.impegno = 0;
   G.giorni_di_lavoro = 0;
   G.numeroditta = 0;
+  G.tfr = 0;
   // Versione 2026: una partita nuova azzera anche bilancio e traguardi.
   G.giorni_giocati = 0;
   G.max_soldi = 0;

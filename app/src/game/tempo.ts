@@ -11,6 +11,7 @@ import {
 } from '../core/ui';
 import { MostraSoldi, TabbozPlaySound, bmp, icona } from '../core/util';
 import { MaterieNomi } from './scuola';
+import { maturaTFR } from './tfr';
 
 export interface Mese {
   nome: string;
@@ -112,6 +113,7 @@ export async function Giorno(): Promise<void> {
         MB_OK | MB_ICONINFORMATION,
       );
       G.Soldi += stipendietto;
+      maturaTFR(stipendietto); // Versione 2026
     }
   }
 

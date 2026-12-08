@@ -643,3 +643,19 @@ dl.dizionario dt:first-child {
 dl.dizionario dd {
   margin: 0 0 0 8px;
 }
+
+/* Azioni su due colonne, per le finestre con molti pulsanti (Lavoro) */
+.azioni.due {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.azioni.due > button {
+  min-width: 0;
+  padding-left: 6px;
+  padding-right: 4px;
+}
+
+.azioni.due > button:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}

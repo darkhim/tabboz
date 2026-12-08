@@ -100,6 +100,8 @@ export interface GameState {
   /** 1 = testo ingrandito */
   testo_grande: number;
   /** giorni passati dall'inizio della partita */
+  /** TFR maturato nel lavoro attuale (versione 2026). */
+  tfr: number;
   giorni_giocati: number;
   max_soldi: number;
   max_fama: number;
@@ -136,6 +138,7 @@ export function statoIniziale(): GameState {
     AbbonamentData: { abbonamento: 0, dualonly: 0, creditorest: -1, fama: 0, prezzo: 0, nome: '' },
     euro: 0, sesso: 'M', STARTcmdShow: 1, timer_active: 1, sound_active: 1,
     volume: 100, testo_grande: 0,
+    tfr: 0,
     giorni_giocati: 0, max_soldi: 0, max_fama: 0, max_reputazione: 0, max_studio: 0, traguardi: 0,
   };
 }

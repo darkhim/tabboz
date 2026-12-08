@@ -130,7 +130,7 @@ export async function Guida(): Promise<void> {
           { class: 'guida' },
           p('Lo scopo.', "Sei un tabbozzo (o una tabbozza) di periferia: devi farti rispettare, essere alla moda, trovare la tipa e non farti bocciare. Non c'e' una fine: conta quanto in alto arrivi. Lo vedi in Special > Bilancio."),
           p('Il tempo.', 'Quasi ogni azione fa passare un giorno, e ogni giorno puo\' succedere qualcosa. Se lasci il gioco fermo, dopo un paio di minuti il giorno passa da solo.'),
-          p('Soldi.', 'Arrivano dalla paghetta del sabato (Famiglia) e dal Lavoro. Se vai male a scuola la paghetta viene dimezzata.'),
+          p('Soldi.', 'Arrivano dalla paghetta del sabato (Famiglia) e dal Lavoro (che quando finisce ti liquida anche il TFR). Se vai male a scuola la paghetta viene dimezzata.'),
           p("Figosita'.", 'Sale con vestiti, scooter truccato, telefonino, sigarette, palestra e discoteca. Serve per entrare nei locali e per piacere.'),
           p('Reputazione.', 'Sale uscendo con la Compagnia e gareggiando. Chi ne ha poca le prende, e non riesce a minacciare i prof.'),
           p('Profitto scolastico.', 'Studia, minaccia o corrompi i professori in Scuola. Sotto la sufficienza a giugno ti bocciano.'),
