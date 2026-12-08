@@ -40,7 +40,6 @@ export function icona(nome: string): string {
 const cacheAudio = new Map<number, HTMLAudioElement>();
 /** Suono chiesto prima che il browser permettesse l'audio (es. il jingle del logo). */
 let inAttesa: number | null = null;
-let sbloccato = false;
 
 function suona(n: number): Promise<void> {
   let a = cacheAudio.get(n);
@@ -64,18 +63,26 @@ export function TabbozPlaySound(n: number): void {
   if (!G.sound_active || G.volume <= 0 || typeof Audio === 'undefined') return;
   void suona(n).catch((e: unknown) => {
     // NotAllowedError = autoplay bloccato; altri errori = file mancante: si prosegue in silenzio.
-    if (!sbloccato && e instanceof DOMException && e.name === 'NotAllowedError') inAttesa = n;
+    if (e instanceof DOMException && e.name === 'NotAllowedError') inAttesa = n;
   });
 }
 
 if (typeof document !== 'undefined') {
-  const sblocca = (): void => {
-    sbloccato = true;
-    document.removeEventListener('pointerdown', sblocca, true);
-    document.removeEventListener('keydown', sblocca, true);
-    if (inAttesa !== null && G.sound_active && G.volume > 0) void suona(inAttesa).catch(() => undefined);
-    inAttesa = null;
+  // Su touch il permesso arriva con pointerup/click, non con pointerdown: si
+  // riprova a ogni gesto e il suono resta in attesa finche' non parte davvero.
+  const riprova = (): void => {
+    if (inAttesa === null) return;
+    const n = inAttesa;
+    if (!G.sound_active || G.volume <= 0) {
+      inAttesa = null;
+      return;
+    }
+    void suona(n).then(
+      () => {
+        if (inAttesa === n) inAttesa = null;
+      },
+      () => undefined,
+    );
   };
-  document.addEventListener('pointerdown', sblocca, true);
-  document.addEventListener('keydown', sblocca, true);
+  for (const ev of ['pointerup', 'click', 'keydown']) document.addEventListener(ev, riprova, true);
 }

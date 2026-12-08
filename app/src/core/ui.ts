@@ -52,6 +52,13 @@ const globale = {};
  * pulsanti della STESSA finestra ignorano i click (come un dialogo modale
  * Win16). Le finestre figlie aperte dal gestore restano utilizzabili.
  */
+let dopoAzione: () => void = () => undefined;
+
+/** Registra una funzione da chiamare dopo ogni azione completata di un pulsante. */
+export function impostaDopoAzione(f: () => void): void {
+  dopoAzione = f;
+}
+
 export function pulsante(
   etichetta: Figlio | Figlio[],
   onClick: () => void | Promise<void>,
@@ -65,6 +72,7 @@ export function pulsante(
     occupati.add(chiave);
     void Promise.resolve()
       .then(onClick)
+      .then(() => dopoAzione())
       .catch((e) => console.error(e))
       .finally(() => {
         occupati.delete(chiave);
