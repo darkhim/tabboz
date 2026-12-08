@@ -47,7 +47,7 @@ L'identificativo dell'app (`appId` in `capacitor.config.ts`) è `io.github.darkh
 | `src/core/state.ts` | stato del gioco (`G`, stessi nomi delle variabili C) e salvataggio |
 | `src/core/ui.ts` | finestre modali e `MessageBox` asincrona (sostituiscono Win16) |
 | `src/core/util.ts` | `random`, `LoadString`, `MostraSoldi`, suoni, percorsi risorse |
-| `src/game/*.ts` | un modulo per ogni file C: `tempo`, `eventi`, `scooter`, `scuola`, `lavoro`, `tipa`, `disco`, `vestiti`, `telefono`, `tabimg`, più `principale` e `altro` (da `zarrosim.c`) |
+| `src/game/*.ts` | un modulo per ogni file C: `tempo`, `eventi`, `scooter`, `scuola`, `lavoro`, `tipa`, `disco`, `vestiti`, `telefono`, `tabimg`, più `principale` e `altro` (da `zarrosim.c`), `salvataggi` e `bilancio` (bilancio, traguardi, guida e dizionario: novità 2026) |
 
 Dove il C chiamava `DialogBox()` o `MessageBox()` (bloccanti), il TypeScript usa
 `await`: l'ordine degli effetti resta quello originale. Dalla versione 2026.1 alcuni bug storici

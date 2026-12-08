@@ -13,9 +13,9 @@ import {
 import {
   IDYES, MB_ICONHAND, MB_ICONINFORMATION, MB_ICONQUESTION, MB_ICONSTOP, MB_OK, MB_YESNO,
   MessageBox, apriFinestra, campo, h, img, pulsante, pulsanteOk,
-  type Finestra,
-} from '../core/ui';
+  type Finestra, applicaTestoGrande } from '../core/ui';
 import { LoadString, MostraSoldi, TabbozPlaySound, bmp, icona, random } from '../core/util';
+import { Bilancio, Dizionario, Guida, aggiornaBilancio, annunciaTraguardi } from './bilancio';
 import { Apri, SalvaConNome } from './salvataggi';
 import { About, Configuration, FormatTabboz, Logo, PersonalInfo, Spegnimi } from './altro';
 import { Disco } from './disco';
@@ -50,6 +50,13 @@ export function ResetMe(primavolta: boolean): void {
   G.impegno = 0;
   G.giorni_di_lavoro = 0;
   G.numeroditta = 0;
+  // Versione 2026: una partita nuova azzera anche bilancio e traguardi.
+  G.giorni_giocati = 0;
+  G.max_soldi = 0;
+  G.max_fama = 0;
+  G.max_reputazione = 0;
+  G.max_studio = 0;
+  G.traguardi = 0;
 
   G.Residenza = 'Milano';
   G.Nometipa = '';
@@ -127,6 +134,7 @@ export async function InitTabboz(): Promise<void> {
   G.x_giornoset--;
   await Giorno();
 
+  applicaTestoGrande(!!G.testo_grande);
   if (G.STARTcmdShow) await Logo(true);
 
   // Formattazione iniziale del tabbozzo (scelta del sesso)
@@ -485,7 +493,9 @@ export async function TabbozWndProc(): Promise<void> {
       /** Esegue un'attivita' e poi aggiorna la finestra principale. */
       const esegui = (f: () => Promise<void>) => async () => {
         await f();
+        const nuovi = aggiornaBilancio();
         aggiorna();
+        await annunciaTraguardi(nuovi);
       };
 
       const scuola = async () => {
@@ -540,12 +550,15 @@ export async function TabbozWndProc(): Promise<void> {
           label: 'Special',
           voci: [
             { label: 'Personal Information...', azione: PersonalInfo },
+            { label: 'Bilancio...', azione: Bilancio },
             { label: 'Configuration...', azione: Configuration },
           ],
         },
         {
           label: 'Help',
           voci: [
+            { label: 'Come si gioca...', azione: Guida },
+            { label: 'Dizionario...', azione: Dizionario },
             { label: 'About Tabboz Simulator...', azione: About },
             { label: 'Startup Logo', azione: () => Logo(false) },
           ],
@@ -587,6 +600,7 @@ export async function TabbozWndProc(): Promise<void> {
 
       // Il click sulla figura (tabimg) puo' cambiare lo stato: riallinea i dati.
       figura.el.addEventListener('tabboz-aggiorna', aggiorna);
+      aggiornaBilancio(); // partite salvate prima dei traguardi: allinea senza annunci
       aggiorna();
 
       /*
@@ -647,7 +661,17 @@ function creaBarraMenu(
     const lista = h('ul', { class: 'menu-tendina' });
     const voce = h('div', { class: 'menu-titolo' }, h('span', null, m.label), lista);
     if (m.label === 'Help') voce.classList.add('a-destra');
-    voce.firstElementChild!.addEventListener('click', () => {
+    const titolo = voce.firstElementChild as HTMLElement;
+    titolo.tabIndex = 0;
+    titolo.setAttribute('role', 'button');
+    titolo.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        titolo.click();
+        (lista.querySelector('li[tabindex]') as HTMLElement | null)?.focus();
+      }
+    });
+    titolo.addEventListener('click', () => {
       const eraAperto = aperto === voce;
       chiudiMenu();
       if (eraAperto) return;
@@ -658,9 +682,17 @@ function creaBarraMenu(
           const li = h('li', { class: v.disabilitata ? 'disabilitata' : '' }, typeof v.label === 'string' ? v.label : v.label());
           if (v.azione && !v.disabilitata) {
             const azione = pulsante('', esegui(v.azione));
+            li.tabIndex = 0;
+            li.setAttribute('role', 'menuitem');
             li.addEventListener('click', () => {
               chiudiMenu();
               azione.click();
+            });
+            li.addEventListener('keydown', (e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                li.click();
+              }
             });
           }
           return li;
