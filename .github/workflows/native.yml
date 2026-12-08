@@ -1,7 +1,8 @@
 name: Native apps
 
-# Compila l'APK Android di debug (scaricabile dagli artifact) e verifica
-# che il progetto iOS compili per il simulatore.
+# Compila l'APK Android di debug e verifica che il progetto iOS compili per
+# il simulatore. Su main l'APK viene anche pubblicato in una release
+# scaricabile (tag v<versione di package.json>).
 on:
   push:
     branches: [main, claude/typescript-port]
@@ -21,6 +22,8 @@ concurrency:
 jobs:
   android:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     defaults:
       run:
         working-directory: app
@@ -45,6 +48,21 @@ jobs:
         with:
           name: tabboz-debug-apk
           path: app/android/app/build/outputs/apk/debug/app-debug.apk
+      - name: Pubblica l'APK nella release
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          versione=$(node -p "require('./package.json').version.replace(/\.0$/, '')")
+          apk="$RUNNER_TEMP/tabboz-simulator-$versione.apk"
+          cp android/app/build/outputs/apk/debug/app-debug.apk "$apk"
+          if gh release view "v$versione" >/dev/null 2>&1; then
+            gh release upload "v$versione" "$apk" --clobber
+          else
+            gh release create "v$versione" "$apk" --target "$GITHUB_SHA" \
+              --title "Tabboz Simulator $versione" \
+              --notes "APK Android (build di debug, non firmata per gli store). Per installarla abilita le origini sconosciute. Web: https://darkhim.github.io/tabboz/ - Novita': vedi il README."
+          fi
 
   ios:
     runs-on: macos-latest

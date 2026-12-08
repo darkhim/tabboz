@@ -1,5 +1,5 @@
 // Copia le risorse originali (../resources) in public/assets e le stringhe in src/generated.
-import { cpSync, mkdirSync, readdirSync, rmSync } from 'node:fs';
+import { cpSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -20,5 +20,9 @@ cpSync(join(src, 'icons', 'ZARROSIM.ico'), join(dst, 'favicon.ico'));
 const gen = join(here, '..', 'src', 'generated');
 mkdirSync(gen, { recursive: true });
 cpSync(join(src, 'strings', 'strings.json'), join(gen, 'strings.json'));
+
+// Versione pubblicata: la pagina la rilegge per sapere se e' uscito un aggiornamento.
+const { version } = JSON.parse(readFileSync(join(here, '..', 'package.json'), 'utf8'));
+writeFileSync(join(here, '..', 'public', 'version.json'), JSON.stringify({ version }) + '\n');
 
 console.log('assets sincronizzati');
