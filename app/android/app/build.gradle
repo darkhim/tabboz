@@ -8,13 +8,13 @@ def androidxJunitVersion = rootProject.ext.androidxJunitVersion
 def androidxEspressoCoreVersion = rootProject.ext.androidxEspressoCoreVersion
 
 android {
-    namespace = "org.tabboz.simulator"
+    namespace = "io.github.darkhim.tabboz"
     compileSdk = rootProject.ext.compileSdkVersion
     defaultConfig {
-        applicationId "org.tabboz.simulator"
+        applicationId "io.github.darkhim.tabboz"
         minSdkVersion rootProject.ext.minSdkVersion
-        versionCode 20260100
-        versionName "2026.1"
+        versionCode 20260200
+        versionName "2026.2"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
