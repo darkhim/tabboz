@@ -496,15 +496,17 @@ async function Tabaccaio(): Promise<void> {
         p.addEventListener('click', () => {
           scelta = wParam - 400;
           const tmp = LoadString(wParam + 1000);
+          // Versione 2026: l'originale non mostrava mai il prezzo del pacchetto.
+          const titolo = `${SizeMem[scelta].nome} - ${MostraSoldi(SizeMem[scelta].prezzo)}`;
 
           let tmp_descrizione: string;
           if (SizeMem[scelta].cc === 0) {
             /* Se i valori sono impostati a 0, non li scrive */
-            tmp_descrizione = `${SizeMem[scelta].nome}\n${tmp}`;
+            tmp_descrizione = `${titolo}\n${tmp}`;
           } else {
             const quot = Math.trunc(SizeMem[scelta].cc / 10);
             const rem = SizeMem[scelta].cc % 10;
-            tmp_descrizione = `${SizeMem[scelta].nome}\n${tmp}Condensato: ${SizeMem[scelta].speed} Nicotina: ${quot}.${rem}`;
+            tmp_descrizione = `${titolo}\n${tmp}Condensato: ${SizeMem[scelta].speed} Nicotina: ${quot}.${rem}`;
           }
 
           descrizione.textContent = tmp_descrizione;
