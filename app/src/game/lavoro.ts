@@ -852,7 +852,7 @@ export async function Lavoro(): Promise<void> {
         h(
           'div',
           { class: 'col' },
-          img(bmp(1254)),
+          h('img', { src: bmp(1254), alt: '', class: 'testata' }),
           h(
             'div',
             { class: 'azioni due' },
@@ -997,10 +997,11 @@ export async function CercaLavoro(id: number): Promise<void> {
 function AggiornaLavoro(c: CampiLavoro): void {
   if (G.numeroditta < 1) {
     // Nessun lavoro
-    c.ditta.textContent = ''; // Ditta
-    c.stipendio.set(''); // Stipendio
-    c.impegno.set(''); // Impegno
-    c.tfr.set('');
+    // Versione 2026: l'originale lasciava tutto vuoto; ora si capisce che non lavori.
+    c.ditta.textContent = `Disoccupat${ao()}`; // Ditta
+    c.stipendio.set('-'); // Stipendio
+    c.impegno.set('-'); // Impegno
+    c.tfr.set('-');
   } else {
     c.ditta.textContent = LavoroMem[G.numeroditta].nome; // Ditta
     c.stipendio.set(MostraSoldi(G.stipendio)); // Stipendio
