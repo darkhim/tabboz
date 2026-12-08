@@ -96,8 +96,9 @@ export async function Scuola(): Promise<void> {
               G.voti[scelta] += 3;
               if (G.voti[scelta] > 10) G.voti[scelta] = 10;
             } else {
-              /* (sic) nell'originale la condizione e' "< 2": il voto puo' diventare negativo */
-              if (G.voti[scelta] < 2) G.voti[scelta] -= 2;
+              /* Versione 2026: nell'originale la condizione era "< 2" e il voto poteva
+                 diventare negativo; ora la punizione non scende sotto lo zero. */
+              G.voti[scelta] = Math.max(0, G.voti[scelta] - 2);
               await MessageBox(
                 'Cosa ??? Prima cerchi di corrompermi, poi si scopre che non hai abbastanza soldi !!!',
                 'Errore critico',

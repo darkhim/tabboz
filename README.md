@@ -35,12 +35,24 @@ tabbozza) di periferia e devi cavartela tra scuola, lavoro, compagnia, tipa e sc
 Questo fork lo riscrive da zero in **TypeScript**, partendo dal sorgente C originale:
 
 - 🎮 **Stesso gioco** — formule, eventi casuali, testi, grafica e suoni sono quelli
-  originali, bug storici compresi
+  originali
 - 📱 **Fatto per il touch** — lo stile è Windows 98, ma finestre e pulsanti sono
   ridisegnati per stare su uno schermo da telefono
 - 🌐 **Un solo codice** — sito web, PWA installabile, app iOS/iPadOS e app Android
 - 💾 **Salvataggio automatico** sul dispositivo, funziona anche offline
 - 🧩 **Niente framework** — TypeScript e DOM, 37 kB compressi di JavaScript
+
+## Versione 2026.1
+
+Prima versione che si scosta dall'originale 0.92q, per correggere alcuni bug storici:
+
+- **Soldi extra in Famiglia** — l'attesa ora scende di un giorno alla volta: prima
+  restava ferma e i soldi extra non arrivavano mai
+- **Voti a scuola** — la punizione per la corruzione fallita non porta più il voto
+  sotto zero
+- **Nome del personaggio** — riformattando il tabbozzo, nome e cognome seguono il
+  sesso appena scelto e non quello precedente
+- **Anno bisestile** — torna ogni quattro anni, non più tutti gli anni dal secondo in poi
 
 ## Giocare
 
